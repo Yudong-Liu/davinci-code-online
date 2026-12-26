@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>达芬奇密码 · 实体质感桌游版</title>
+  <title>达芬奇密码 · 实体质感在线桌游</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
       --background: #141210;
@@ -41,9 +42,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; padding: 0; }
 
-    /* =====================================================================
-       PHYSICAL TABLETOP MATERIALS (Walnut Wood + Woven Baize Felt + Brass)
-       ===================================================================== */
+    /* Walnut Wood Frame + Woven Baize Felt + Brass Accents */
     .wood-frame {
       background:
         repeating-linear-gradient(
@@ -57,7 +56,6 @@
       box-shadow: inset 0 1px 0 rgba(255, 226, 180, 0.16), 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    /* Woven green-teal baize felt with warm overhead tabletop lamp spotlight */
     .felt-surface {
       background-color: #16372e;
       background-image:
@@ -67,7 +65,6 @@
       box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.18);
     }
 
-    /* Carved wooden tile rack ledge under each player's tiles */
     .wood-rack {
       background: linear-gradient(180deg, #5c3a25 0%, #3d2416 42%, #29170d 100%);
       border-top: 1px solid rgba(255, 224, 178, 0.22);
@@ -75,7 +72,6 @@
       box-shadow: 0 5px 12px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(0, 0, 0, 0.35);
     }
 
-    /* Brass plaque accents */
     .brass-pill {
       background: linear-gradient(180deg, rgba(218, 182, 92, 0.2) 0%, rgba(160, 122, 42, 0.14) 100%);
       border: 1px solid rgba(226, 192, 108, 0.38);
@@ -83,12 +79,8 @@
       box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.22);
     }
 
-    /* =====================================================================
-       3D MOLDED RESIN / BAKELITE DA VINCI TILES
-       ===================================================================== */
-    .tile-perspective {
-      perspective: 520px;
-    }
+    /* 3D Molded Resin Tiles */
+    .tile-perspective { perspective: 520px; }
 
     .dv-tile {
       position: relative;
@@ -98,7 +90,6 @@
       font-family: Georgia, 'Times New Roman', serif;
     }
 
-    /* Standing Black Resin Tile */
     .dv-tile-black {
       background: linear-gradient(168deg, #37373e 0%, #202025 38%, #131317 100%);
       color: #f6f0e2;
@@ -113,7 +104,6 @@
       text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85), 0 1px 1px rgba(255, 255, 255, 0.12);
     }
 
-    /* Standing Ivory/Bone White Resin Tile */
     .dv-tile-white {
       background: linear-gradient(168deg, #ffffff 0%, #f5f1e8 48%, #e4ddd0 100%);
       color: #1c1917;
@@ -128,7 +118,6 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    /* Glossy specular sheen on resin surface */
     .dv-tile::before {
       content: '';
       position: absolute;
@@ -139,10 +128,7 @@
       pointer-events: none;
     }
 
-    /* Interactive standing tile hover (lifts slightly out of rack) */
-    .dv-tile-clickable {
-      cursor: pointer;
-    }
+    .dv-tile-clickable { cursor: pointer; }
     .dv-tile-clickable:hover {
       transform: translateY(-7px) scale(1.045);
       box-shadow:
@@ -150,7 +136,6 @@
         0 0 0 2px rgba(238, 198, 92, 0.85);
     }
 
-    /* Knocked-down (Revealed / 明牌) physical pose */
     .dv-tile-revealed {
       transform: rotateX(24deg) translateY(4px) scale(0.96);
       border-top-width: 1.5px;
@@ -161,7 +146,6 @@
       filter: saturate(0.95);
     }
 
-    /* Stacked physical draw pile effect */
     .pile-stack-black {
       box-shadow:
         0 3px 0 #101014,
@@ -183,17 +167,13 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(234, 192, 86, 0.5), inset 0 0 18px rgba(234, 192, 86, 0.08); }
       50% { box-shadow: 0 0 0 4px rgba(234, 192, 86, 0.05), inset 0 0 26px rgba(234, 192, 86, 0.18); }
     }
-    .turn-glow {
-      animation: turnLamp 2s ease-in-out infinite;
-    }
+    .turn-glow { animation: turnLamp 2s ease-in-out infinite; }
 
     @keyframes tileDrop {
       0% { transform: translateY(-10px) scale(0.92); opacity: 0; }
       100% { transform: translateY(0) scale(1); opacity: 1; }
     }
-    .tile-drop {
-      animation: tileDrop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .tile-drop { animation: tileDrop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes shakeWrong {
       0%, 100% { transform: translateX(0); }
@@ -201,9 +181,7 @@
       45% { transform: translateX(5px); }
       70% { transform: translateX(-3px); }
     }
-    .shake-wrong {
-      animation: shakeWrong 320ms ease;
-    }
+    .shake-wrong { animation: shakeWrong 320ms ease; }
 
     .no-scrollbar { scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -213,21 +191,22 @@
 
   <div id="app" class="w-full max-w-[520px] min-h-screen bg-[var(--background)] sm:border-x sm:border-[var(--border)] flex flex-col relative">
 
-    <!-- Top Mini-Program Navigation Bar -->
+    <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-3.5 h-12 flex items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <button id="btn-back" onclick="UI.handleBack()" class="hidden w-8 h-8 rounded-full hover:bg-[var(--content)] flex items-center justify-center cursor-pointer" title="返回">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <h1 id="nav-title" class="text-[15px] font-bold tracking-tight truncate">达芬奇密码 · 实体桌游版</h1>
+        <h1 id="nav-title" class="text-[15px] font-bold tracking-tight truncate">达芬奇密码 · 在线联机版</h1>
       </div>
 
       <div class="flex items-center rounded-full border border-[var(--border)] bg-[var(--content)] px-2.5 h-7 gap-2 shrink-0">
-        <button onclick="SoundFX.toggle()" id="btn-sound" class="text-xs text-[var(--foreground)] hover:opacity-80 cursor-pointer" title="开关桌游音效">🔊</button>
+        <span id="net-badge" class="w-2 h-2 rounded-full bg-[var(--muted-foreground)] inline-block" title="联机状态"></span>
+        <button onclick="SoundFX.toggle()" id="btn-sound" class="text-xs text-[var(--foreground)] hover:opacity-80 cursor-pointer" title="开关音效">🔊</button>
         <span class="w-px h-3.5 bg-[var(--border)]"></span>
         <button onclick="UI.openRulesModal()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">规则</button>
         <span class="w-px h-3.5 bg-[var(--border)]"></span>
-        <button onclick="UI.openProfileModal()" id="nav-player-name" class="text-xs font-medium text-[var(--foreground)] cursor-pointer truncate max-w-[68px]">侦探玩家</button>
+        <button onclick="UI.openProfileModal()" id="nav-player-name" class="text-xs font-medium text-[var(--foreground)] cursor-pointer truncate max-w-[64px]">侦探玩家</button>
       </div>
     </header>
 
@@ -243,8 +222,7 @@
 
   <script>
     // =========================================================================
-    // 0. SYNTHESIZED PHYSICAL TABLETOP AUDIO (Web Audio API - Zero Assets!)
-    //    Simulates resin/bakelite tile clacks, knock-down flips & chimes
+    // 0. SYNTHESIZED PHYSICAL TABLETOP AUDIO (Web Audio API)
     // =========================================================================
     const SoundFX = (() => {
       let ctx = null;
@@ -259,7 +237,6 @@
         } catch (_) { return null; }
       }
 
-      // Short resonant click simulating mahjong/resin tile tap
       function playClick(freq = 1150, duration = 0.045, gainVal = 0.22, delay = 0) {
         const c = getCtx();
         if (!c) return;
@@ -269,11 +246,9 @@
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, t);
         osc.frequency.exponentialRampToValueAtTime(freq * 0.42, t + duration);
-
         gain.gain.setValueAtTime(0.001, t);
         gain.gain.linearRampToValueAtTime(gainVal, t + 0.004);
         gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
-
         osc.connect(gain);
         gain.connect(c.destination);
         osc.start(t);
@@ -298,7 +273,6 @@
       }
 
       return {
-        isEnabled() { return enabled; },
         toggle() {
           enabled = !enabled;
           const btn = document.getElementById('btn-sound');
@@ -307,56 +281,241 @@
           if (enabled) this.tileDraw();
         },
         tileDraw() {
-          // Resin slide + settle clack on wooden rack
           playClick(920, 0.035, 0.18, 0);
           playClick(1480, 0.04, 0.16, 0.055);
         },
         tileKnockCorrect() {
-          // Crisp tile flip onto felt + warm brass confirmation chime
           playClick(1620, 0.04, 0.22, 0);
           playClick(780, 0.05, 0.15, 0.045);
-          playTone(587.33, 0.18, 0.11, 0.06); // D5
-          playTone(880.0, 0.26, 0.12, 0.14);  // A5
+          playTone(587.33, 0.18, 0.11, 0.06);
+          playTone(880.0, 0.26, 0.12, 0.14);
         },
         tileWrongThud() {
-          // Dull wooden thud + low penalty reveal
           playClick(260, 0.09, 0.28, 0);
           playTone(196, 0.22, 0.14, 0.05, 'triangle');
         },
         victory() {
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-            playTone(f, 0.35, 0.13, i * 0.09);
-          });
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.35, 0.13, i * 0.09));
         }
       };
     })();
 
     // =========================================================================
-    // 1. TRANSPORT LAYER (BroadcastChannel + localStorage)
+    // 1. P2P MULTIPLAYER NETWORK LAYER (PeerJS WebRTC - Cross-Device Online!)
+    //    Host-authoritative room sync: friends join via 6-digit code or URL
     // =========================================================================
-    const Transport = (() => {
-      const CHANNEL = 'davinci_code_sync_v1';
-      let ch = null;
-      try { if (typeof BroadcastChannel !== 'undefined') ch = new BroadcastChannel(CHANNEL); } catch (_) {}
-      const listeners = new Set();
-      if (ch) ch.onmessage = (e) => listeners.forEach(fn => fn(e.data));
+    const P2PNet = (() => {
+      const PREFIX = 'dvcode-v1-';
+      let peer = null;
+      let role = 'none'; // 'none' | 'host' | 'guest'
+      let status = 'idle'; // 'idle' | 'connecting' | 'online' | 'error'
+      let hostConn = null; // used by guest
+      const guestConns = new Map(); // peerId -> DataConnection (used by host)
+
+      function setStatus(nextStatus) {
+        status = nextStatus;
+        const badge = document.getElementById('net-badge');
+        if (!badge) return;
+        const colors = {
+          idle: 'var(--muted-foreground)',
+          connecting: 'var(--warning)',
+          online: 'var(--success)',
+          error: 'var(--error)'
+        };
+        const titles = {
+          idle: '未联机',
+          connecting: '正在连接联机网络...',
+          online: role === 'host' ? '房主联机中（好友可随时加入）' : '已连接到房主牌桌',
+          error: '联机网络异常（可继续本地/AI游玩）'
+        };
+        badge.style.background = colors[nextStatus] || colors.idle;
+        badge.title = titles[nextStatus] || '';
+      }
+
+      function destroy() {
+        guestConns.forEach(c => { try { c.close(); } catch (_) {} });
+        guestConns.clear();
+        if (hostConn) { try { hostConn.close(); } catch (_) {} hostConn = null; }
+        if (peer) { try { peer.destroy(); } catch (_) {} peer = null; }
+        role = 'none';
+        setStatus('idle');
+      }
+
+      function hostRoom(code) {
+        destroy();
+        if (typeof Peer === 'undefined') {
+          setStatus('error');
+          return;
+        }
+        role = 'host';
+        setStatus('connecting');
+        peer = new Peer(PREFIX + code, { debug: 0 });
+
+        peer.on('open', () => {
+          setStatus('online');
+          UI.render();
+        });
+
+        peer.on('connection', (conn) => {
+          conn.on('open', () => {
+            guestConns.set(conn.peer, conn);
+          });
+          conn.on('data', (msg) => {
+            if (!State.room) return;
+            if (msg.type === 'join') {
+              const p = msg.player;
+              const existing = State.room.players.find(x => x.id === p.id);
+              if (existing) {
+                existing.name = p.name;
+                existing.avatar = p.avatar;
+                showToast(`${p.name} 重新连接回到牌桌`);
+              } else if (State.room.players.length < State.room.maxPlayers && State.room.status === 'waiting') {
+                State.room.players.push({
+                  id: p.id, name: p.name, avatar: p.avatar, isBot: false, eliminated: false
+                });
+                SoundFX.tileDraw();
+                showToast(`🎉 ${p.name} 加入了牌桌！`);
+              } else {
+                conn.send({ type: 'join_rejected', reason: State.room.status === 'playing' ? '该房间对局已开始' : '该房间已满员' });
+                return;
+              }
+              broadcastRoom(State.room);
+              UI.render();
+            } else if (msg.type === 'profile_update') {
+              const target = State.room.players.find(x => x.id === msg.player.id);
+              if (target) {
+                target.name = msg.player.name;
+                target.avatar = msg.player.avatar;
+                broadcastRoom(State.room);
+                UI.render();
+              }
+            } else if (msg.type === 'action') {
+              // Execute guest's game action authoritatively on Host
+              GameCtrl.handleRemoteAction(msg.senderId, msg.method, msg.args || []);
+            }
+          });
+          conn.on('close', () => {
+            guestConns.delete(conn.peer);
+          });
+        });
+
+        peer.on('error', (err) => {
+          console.warn('PeerJS host error:', err);
+          setStatus('error');
+        });
+      }
+
+      function joinRoom(code, onSuccess, onFail) {
+        destroy();
+        if (typeof Peer === 'undefined') {
+          onFail && onFail('联机组件加载失败，请检查网络后刷新重试');
+          return;
+        }
+        role = 'guest';
+        setStatus('connecting');
+        peer = new Peer({ debug: 0 });
+        let settled = false;
+
+        const timeout = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            setStatus('error');
+            onFail && onFail('连接房间超时，请确认房号正确且房主在线');
+          }
+        }, 12000);
+
+        peer.on('open', () => {
+          const conn = peer.connect(PREFIX + code, { reliable: true });
+          hostConn = conn;
+
+          conn.on('open', () => {
+            conn.send({ type: 'join', player: State.me });
+          });
+
+          conn.on('data', (msg) => {
+            if (msg.type === 'join_rejected') {
+              clearTimeout(timeout);
+              settled = true;
+              destroy();
+              onFail && onFail(msg.reason || '无法加入房间');
+              return;
+            }
+            if (msg.type === 'room_state') {
+              if (!settled) {
+                clearTimeout(timeout);
+                settled = true;
+                setStatus('online');
+                onSuccess && onSuccess(msg.room);
+              }
+              const prevLog = State.room?.gameState?.logs?.[0]?.text;
+              State.room = msg.room;
+              const newLog = msg.room?.gameState?.logs?.[0]?.text;
+              if (newLog && newLog !== prevLog) {
+                if (newLog.includes('✅')) SoundFX.tileKnockCorrect();
+                else if (newLog.includes('❌')) SoundFX.tileWrongThud();
+                else if (newLog.includes('🏆')) SoundFX.victory();
+                else SoundFX.tileDraw();
+              }
+              if (State.room.status === 'playing' || State.room.status === 'finished') {
+                State.view = 'game';
+              } else {
+                State.view = 'room';
+              }
+              UI.render();
+            }
+          });
+
+          conn.on('close', () => {
+            if (role === 'guest') {
+              setStatus('error');
+              showToast('与房主的连接已断开');
+            }
+          });
+        });
+
+        peer.on('error', () => {
+          if (!settled) {
+            clearTimeout(timeout);
+            settled = true;
+            setStatus('error');
+            onFail && onFail(`未找到房间 #${code}，请确认房号正确且房主在线`);
+          }
+        });
+      }
+
+      function broadcastRoom(room) {
+        if (role !== 'host') return;
+        guestConns.forEach((conn) => {
+          if (conn.open) {
+            try { conn.send({ type: 'room_state', room }); } catch (_) {}
+          }
+        });
+      }
+
+      function sendAction(method, args = []) {
+        if (role === 'guest' && hostConn && hostConn.open) {
+          hostConn.send({ type: 'action', senderId: State.me.id, method, args });
+        } else {
+          showToast('连接未就绪，请稍候重试');
+        }
+      }
+
+      function sendProfileUpdate(player) {
+        if (role === 'guest' && hostConn && hostConn.open) {
+          hostConn.send({ type: 'profile_update', player });
+        }
+      }
 
       return {
-        isLive: Boolean(ch),
-        broadcast(type, payload) {
-          if (ch) { try { ch.postMessage({ type, payload, ts: Date.now() }); } catch (_) {} }
-        },
-        onMessage(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-        saveRoom(room) {
-          try {
-            const all = JSON.parse(localStorage.getItem('dv_rooms_v1') || '{}');
-            all[room.code] = room;
-            localStorage.setItem('dv_rooms_v1', JSON.stringify(all));
-          } catch (_) {}
-        },
-        loadRooms() {
-          try { return JSON.parse(localStorage.getItem('dv_rooms_v1') || '{}'); } catch (_) { return {}; }
-        }
+        hostRoom,
+        joinRoom,
+        broadcastRoom,
+        sendAction,
+        sendProfileUpdate,
+        destroy,
+        isHost() { return role === 'host' || role === 'none'; },
+        getRole() { return role; },
+        getStatus() { return status; }
       };
     })();
 
@@ -489,16 +648,29 @@
     ];
     const AVATARS = ['🕵️', '🦊', '🦉', '🐼', '🎭', '🧠'];
 
+    function loadOrCreateProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('dv_profile_v1') || 'null');
+        if (saved && saved.id && saved.name) return saved;
+      } catch (_) {}
+      const profile = {
+        id: 'u_' + Math.random().toString(36).slice(2, 9),
+        name: '侦探' + Math.floor(10 + Math.random() * 89),
+        avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)]
+      };
+      try { localStorage.setItem('dv_profile_v1', JSON.stringify(profile)); } catch (_) {}
+      return profile;
+    }
+
+    const urlRoomCode = new URLSearchParams(window.location.search).get('room') || '';
+
     const State = {
       view: 'home',
-      me: {
-        id: 'u_' + Math.random().toString(36).slice(2, 8),
-        name: '侦探玩家',
-        avatar: '🦊'
-      },
+      me: loadOrCreateProfile(),
       room: null,
       aiTimer: null,
-      pendingJokerTile: null,
+      joining: false,
+      inviteCode: urlRoomCode.replace(/\D/g, '').slice(0, 6),
       lastWrongTileKey: null
     };
 
@@ -507,11 +679,11 @@
       el.textContent = msg;
       el.classList.remove('opacity-0');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('opacity-0'), 2400);
+      el._t = setTimeout(() => el.classList.add('opacity-0'), 2600);
     }
 
     const RoomCtrl = {
-      createRoom({ maxPlayers = 3, includeJokers = true, quickStart = false } = {}) {
+      createRoom({ maxPlayers = 4, includeJokers = true, quickStart = false } = {}) {
         const code = String(Math.floor(100000 + Math.random() * 900000));
         const room = {
           code,
@@ -526,43 +698,60 @@
           updatedAt: Date.now()
         };
 
-        const botCount = quickStart ? (maxPlayers - 1) : 1;
-        for (let i = 0; i < botCount; i++) {
-          room.players.push({
-            id: `bot_${i + 1}`,
-            name: BOT_PROFILES[i % BOT_PROFILES.length].name,
-            avatar: BOT_PROFILES[i % BOT_PROFILES.length].avatar,
-            isBot: true,
-            eliminated: false
-          });
+        if (quickStart) {
+          for (let i = 0; i < maxPlayers - 1; i++) {
+            room.players.push({
+              id: `bot_${i + 1}`,
+              name: BOT_PROFILES[i % BOT_PROFILES.length].name,
+              avatar: BOT_PROFILES[i % BOT_PROFILES.length].avatar,
+              isBot: true,
+              eliminated: false
+            });
+          }
         }
 
         State.room = room;
-        this.sync();
-        if (quickStart) this.startGame();
-        else { State.view = 'room'; UI.render(); }
+        P2PNet.hostRoom(code);
+
+        if (quickStart) {
+          this.startGame();
+        } else {
+          State.view = 'room';
+          UI.render();
+        }
       },
 
       joinRoom(code) {
-        const clean = (code || '').trim();
-        if (!clean) return showToast('请输入 6 位房间号');
-        const all = Transport.loadRooms();
-        const target = all[clean];
-        if (!target) return showToast(`未找到房间 #${clean}`);
-        if (!target.players.some(p => p.id === State.me.id)) {
-          if (target.players.length >= target.maxPlayers) return showToast('该房间已满员');
-          target.players.push({ id: State.me.id, name: State.me.name, avatar: State.me.avatar, isBot: false, eliminated: false });
-        }
-        State.room = target;
-        this.sync();
-        State.view = target.status === 'playing' ? 'game' : 'room';
+        const clean = (code || '').replace(/\D/g, '').trim();
+        if (clean.length !== 6) return showToast('请输入 6 位数字房间号');
+        if (State.joining) return;
+
+        State.joining = true;
         UI.render();
-        showToast(`已进入房间 #${clean}`);
+        showToast(`正在连接房间 #${clean}...`);
+
+        P2PNet.joinRoom(
+          clean,
+          (room) => {
+            State.joining = false;
+            State.inviteCode = '';
+            State.room = room;
+            State.view = room.status === 'playing' || room.status === 'finished' ? 'game' : 'room';
+            showToast(`成功入座房间 #${clean}！`);
+            UI.render();
+          },
+          (errMsg) => {
+            State.joining = false;
+            showToast(errMsg);
+            UI.render();
+          }
+        );
       },
 
       addBot() {
         const r = State.room;
-        if (!r || r.players.length >= r.maxPlayers) return showToast('房间已满员');
+        if (!r || !P2PNet.isHost()) return;
+        if (r.players.length >= r.maxPlayers) return showToast('房间已满员');
         const idx = r.players.length - 1;
         r.players.push({
           id: 'bot_' + Math.random().toString(36).slice(2, 6),
@@ -576,21 +765,21 @@
       },
 
       removePlayer(pid) {
-        if (!State.room || pid === State.room.hostId) return;
+        if (!State.room || !P2PNet.isHost() || pid === State.room.hostId) return;
         State.room.players = State.room.players.filter(p => p.id !== pid);
         this.sync();
         UI.render();
       },
 
       toggleJokers() {
-        if (!State.room) return;
+        if (!State.room || !P2PNet.isHost()) return;
         State.room.includeJokers = !State.room.includeJokers;
         this.sync();
         UI.render();
       },
 
       setMaxPlayers(n) {
-        if (!State.room) return;
+        if (!State.room || !P2PNet.isHost()) return;
         State.room.maxPlayers = n;
         if (State.room.players.length > n) State.room.players = State.room.players.slice(0, n);
         this.sync();
@@ -599,9 +788,9 @@
 
       startGame() {
         const r = State.room;
-        if (!r || r.players.length < 2) return showToast('至少需要 2 名玩家才能开始');
+        if (!r || !P2PNet.isHost()) return showToast('只有桌主可以开始发牌');
+        if (r.players.length < 2) return showToast('至少需要 2 名玩家（可邀好友或加 AI）');
         clearTimeout(State.aiTimer);
-        State.pendingJokerTile = null;
         State.lastWrongTileKey = null;
 
         r.status = 'playing';
@@ -627,6 +816,7 @@
           turnIndex: 0,
           phase: 'draw',
           drawnTileId: null,
+          pendingJokerTile: null,
           streak: 0,
           winner: null,
           logs: [{ text: `开局发牌完成，每人已立起 ${initCount} 枚初始密码牌`, tone: 'info' }]
@@ -641,8 +831,7 @@
 
       returnToRoom() {
         clearTimeout(State.aiTimer);
-        State.pendingJokerTile = null;
-        if (State.room) {
+        if (P2PNet.isHost() && State.room) {
           State.room.status = 'waiting';
           State.room.gameState = null;
           this.sync();
@@ -653,6 +842,7 @@
 
       leaveRoom() {
         clearTimeout(State.aiTimer);
+        P2PNet.destroy();
         State.room = null;
         State.view = 'home';
         UI.render();
@@ -661,12 +851,12 @@
       sync() {
         if (!State.room) return;
         State.room.updatedAt = Date.now();
-        Transport.saveRoom(State.room);
-        Transport.broadcast('room_update', State.room);
+        P2PNet.broadcastRoom(State.room);
       },
 
       scheduleAiIfNeeded() {
         clearTimeout(State.aiTimer);
+        if (!P2PNet.isHost()) return;
         const r = State.room;
         if (!r || r.status !== 'playing' || !r.gameState) return;
         const gs = r.gameState;
@@ -681,16 +871,8 @@
       }
     };
 
-    Transport.onMessage((ev) => {
-      if (ev.type === 'room_update' && State.room && ev.payload.code === State.room.code) {
-        State.room = ev.payload;
-        if (State.room.status === 'playing' && State.view === 'room') State.view = 'game';
-        UI.render();
-      }
-    });
-
     // =========================================================================
-    // 4. GAMEPLAY CONTROLLER
+    // 4. GAMEPLAY CONTROLLER (Host-Authoritative, Works for Local & P2P Guests)
     // =========================================================================
     const GameCtrl = {
       addLog(gs, text, tone = 'info') {
@@ -703,7 +885,19 @@
         return r?.players[r.gameState.turnIndex];
       },
 
-      drawFromPool(color) {
+      handleRemoteAction(senderId, method, args) {
+        const cur = this.currentPlayer();
+        if (!cur || cur.id !== senderId) return;
+        if (typeof this[method] === 'function') {
+          this[method](...args, true);
+        }
+      },
+
+      drawFromPool(color, fromHostExec = false) {
+        if (!P2PNet.isHost() && !fromHostExec) {
+          P2PNet.sendAction('drawFromPool', [color]);
+          return;
+        }
         const r = State.room;
         const gs = r.gameState;
         const cur = this.currentPlayer();
@@ -718,7 +912,7 @@
         const colorName = color === 'black' ? '黑牌' : '白牌';
 
         if (tile.isJoker && !cur.isBot) {
-          State.pendingJokerTile = tile;
+          gs.pendingJokerTile = tile;
           gs.phase = 'place_joker';
           this.addLog(gs, `${cur.name} 摸起一枚${colorName}万能牌「-」`, 'info');
           RoomCtrl.sync();
@@ -734,24 +928,31 @@
         RoomCtrl.scheduleAiIfNeeded();
       },
 
-      placePendingJoker(slotIndex) {
+      placePendingJoker(slotIndex, fromHostExec = false) {
+        if (!P2PNet.isHost() && !fromHostExec) {
+          P2PNet.sendAction('placePendingJoker', [slotIndex]);
+          return;
+        }
         const r = State.room;
         const gs = r.gameState;
         const cur = this.currentPlayer();
-        if (gs.phase !== 'place_joker' || !State.pendingJokerTile) return;
+        if (gs.phase !== 'place_joker' || !gs.pendingJokerTile) return;
 
         const hand = [...gs.hands[cur.id]];
-        hand.splice(slotIndex, 0, State.pendingJokerTile);
+        hand.splice(slotIndex, 0, gs.pendingJokerTile);
         gs.hands[cur.id] = hand;
-        State.pendingJokerTile = null;
+        gs.pendingJokerTile = null;
         gs.phase = 'guess';
         SoundFX.tileDraw();
-        showToast('万能牌「-」已稳稳放入牌架！');
         RoomCtrl.sync();
         UI.render();
       },
 
-      submitGuess(targetPlayerId, tileIndex, guessedValStr) {
+      submitGuess(targetPlayerId, tileIndex, guessedValStr, fromHostExec = false) {
+        if (!P2PNet.isHost() && !fromHostExec) {
+          P2PNet.sendAction('submitGuess', [targetPlayerId, tileIndex, guessedValStr]);
+          return;
+        }
         const r = State.room;
         const gs = r.gameState;
         const cur = this.currentPlayer();
@@ -826,7 +1027,11 @@
         }
       },
 
-      revealOwnTilePenalty(tileIndex) {
+      revealOwnTilePenalty(tileIndex, fromHostExec = false) {
+        if (!P2PNet.isHost() && !fromHostExec) {
+          P2PNet.sendAction('revealOwnTilePenalty', [tileIndex]);
+          return;
+        }
         const r = State.room;
         const gs = r.gameState;
         const cur = this.currentPlayer();
@@ -856,10 +1061,14 @@
           UI.render();
           return;
         }
-        this.endTurn();
+        this.endTurn(true);
       },
 
-      endTurn() {
+      endTurn(fromHostExec = false) {
+        if (!P2PNet.isHost() && !fromHostExec) {
+          P2PNet.sendAction('endTurn', []);
+          return;
+        }
         const r = State.room;
         const gs = r.gameState;
         const n = r.players.length;
@@ -870,6 +1079,7 @@
         }
         gs.turnIndex = next;
         gs.drawnTileId = null;
+        gs.pendingJokerTile = null;
         gs.streak = 0;
         const totalLeft = gs.pools.black.length + gs.pools.white.length;
         gs.phase = totalLeft > 0 ? 'draw' : 'guess';
@@ -895,7 +1105,7 @@
             return;
           }
           const pickColor = bLen === 0 ? 'white' : wLen === 0 ? 'black' : (Math.random() < 0.5 ? 'black' : 'white');
-          this.drawFromPool(pickColor);
+          this.drawFromPool(pickColor, true);
           return;
         }
 
@@ -910,20 +1120,20 @@
             });
           }
 
-          if (!best) { this.endTurn(); return; }
+          if (!best) { this.endTurn(true); return; }
           if (gs.phase === 'after_correct' && best.cands.length > 2) {
             this.addLog(gs, `✋ ${bot.name} 见好就收，结束回合`, 'info');
-            this.endTurn();
+            this.endTurn(true);
             return;
           }
           const guessVal = best.cands[Math.floor(Math.random() * best.cands.length)];
-          this.submitGuess(best.oppId, best.idx, guessVal);
+          this.submitGuess(best.oppId, best.idx, guessVal, true);
         }
       }
     };
 
     // =========================================================================
-    // 5. UI RENDERER (Tactile Wooden & Felt Board Game Edition)
+    // 5. UI RENDERER
     // =========================================================================
     const UI = {
       render() {
@@ -934,7 +1144,7 @@
 
         if (State.view === 'home') {
           backBtn.classList.add('hidden');
-          titleEl.textContent = '达芬奇密码 · 实体桌游版';
+          titleEl.textContent = '达芬奇密码 · 在线联机版';
           main.innerHTML = this.renderHome();
         } else if (State.view === 'room') {
           backBtn.classList.remove('hidden');
@@ -948,11 +1158,14 @@
       },
 
       handleBack() {
-        if (State.view === 'game') RoomCtrl.returnToRoom();
-        else if (State.view === 'room') RoomCtrl.leaveRoom();
+        if (State.view === 'game') {
+          if (P2PNet.isHost()) RoomCtrl.returnToRoom();
+          else RoomCtrl.leaveRoom();
+        } else if (State.view === 'room') {
+          RoomCtrl.leaveRoom();
+        }
       },
 
-      // Embossed geometric emblem SVG for hidden opponent tiles
       tileBackEmblem(isBlack) {
         const stroke = isBlack ? 'rgba(230, 200, 125, 0.32)' : 'rgba(120, 108, 90, 0.3)';
         return `
@@ -972,8 +1185,6 @@
         const newRing = isNew && !tile.revealed ? 'ring-2 ring-amber-400/90' : '';
         const shakeCls = shake ? 'shake-wrong' : '';
         const sizeCls = size === 'sm' ? 'w-10 h-[58px] text-[19px]' : 'w-11 h-[66px] text-[22px]';
-
-        // Inner content: embossed emblem if hidden, bold serif numeral if visible
         const faceContent = hidden
           ? this.tileBackEmblem(isBlack)
           : `<span class="leading-none tracking-tight ${tile.isJoker ? 'text-2xl' : ''}">${tile.value}</span>`;
@@ -995,21 +1206,33 @@
 
       // --- HOME VIEW ---
       renderHome() {
-        const recentRooms = Object.values(Transport.loadRooms())
-          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
-          .slice(0, 4);
+        const inviteBanner = State.inviteCode ? `
+          <div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)] p-4 space-y-3 shadow-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-[var(--primary)]">收到好友牌桌邀请</div>
+                <div class="text-base font-bold mt-0.5">房间号 <span class="font-mono tracking-wider">#${State.inviteCode}</span></div>
+              </div>
+              <button onclick="UI.openProfileModal()" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] cursor-pointer">${State.me.avatar} ${State.me.name} ✎</button>
+            </div>
+            <button onclick="RoomCtrl.joinRoom('${State.inviteCode}')" ${State.joining ? 'disabled' : ''} class="w-full h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer disabled:opacity-60">
+              ${State.joining ? '正在连接房主牌桌...' : '立即入座加入牌局'}
+            </button>
+          </div>
+        ` : '';
 
         return `
           <div class="p-4 space-y-4">
+            ${inviteBanner}
+
             <!-- Tabletop Box Cover Hero -->
             <div class="wood-frame rounded-2xl p-2 shadow-lg">
               <div class="felt-surface rounded-xl p-5 text-[#f6efe0] space-y-4">
                 <div class="flex items-center justify-between gap-3">
                   <div>
-                    <span class="brass-pill inline-block px-2 py-0.5 rounded-full text-[11px] font-medium tracking-wider">实体桌游质感版</span>
+                    <span class="brass-pill inline-block px-2 py-0.5 rounded-full text-[11px] font-medium tracking-wider">免登录 · 好友跨设备联机</span>
                     <h2 class="text-xl font-bold tracking-wide mt-1.5" style="font-family: Georgia, serif;">达芬奇密码</h2>
                   </div>
-                  <!-- Mini 3D Resin Tile Trio -->
                   <div class="flex items-end gap-1.5">
                     <div class="w-8 h-12 rounded-md dv-tile dv-tile-black flex items-center justify-center font-bold text-base">2</div>
                     <div class="w-8 h-12 rounded-md dv-tile dv-tile-white flex items-center justify-center font-bold text-base">5</div>
@@ -1017,14 +1240,14 @@
                   </div>
                 </div>
                 <p class="text-xs text-emerald-100/80 leading-relaxed">
-                  胡桃木牌架、墨绿呢绒桌面、3D 立体树脂骨牌与拟真敲击音效。通过黑白递增顺序与排除线索，逐一击倒对手密码！
+                  胡桃木牌架、墨绿呢绒桌面与 3D 立体树脂骨牌。创建房间后把邀请链接发到微信群，朋友点开就能在不同手机上同桌推理！
                 </p>
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                  <button onclick="RoomCtrl.createRoom({ maxPlayers: 3, includeJokers: true, quickStart: true })" class="h-10 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-neutral-950 text-xs font-bold shadow-md hover:brightness-105 transition cursor-pointer">
-                    ⚡ 立即开局 (3人桌)
+                  <button onclick="RoomCtrl.createRoom({ maxPlayers: 4, includeJokers: true, quickStart: false })" class="h-10 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-neutral-950 text-xs font-bold shadow-md hover:brightness-105 transition cursor-pointer">
+                    🎉 创建好友联机房
                   </button>
-                  <button onclick="RoomCtrl.createRoom({ maxPlayers: 4, includeJokers: true, quickStart: false })" class="h-10 rounded-xl bg-black/30 border border-amber-300/35 text-amber-100 text-xs font-semibold hover:bg-black/45 transition cursor-pointer">
-                    创建好友牌桌
+                  <button onclick="RoomCtrl.createRoom({ maxPlayers: 3, includeJokers: true, quickStart: true })" class="h-10 rounded-xl bg-black/30 border border-amber-300/35 text-amber-100 text-xs font-semibold hover:bg-black/45 transition cursor-pointer">
+                    ⚡ 单人练手 (含AI)
                   </button>
                 </div>
               </div>
@@ -1032,30 +1255,17 @@
 
             <!-- Join by Code -->
             <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
-              <div class="text-xs font-semibold">输入房号入座（支持多标签页实时联机）</div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold">输入 6 位房号加入好友牌桌</span>
+                <button onclick="UI.openProfileModal()" class="text-xs text-[var(--primary)] cursor-pointer">${State.me.avatar} ${State.me.name} 改名</button>
+              </div>
               <div class="flex gap-2">
-                <input id="join-code-input" maxlength="6" placeholder="输入 6 位房间号" class="flex-1 min-w-0 h-9 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-                <button onclick="RoomCtrl.joinRoom(document.getElementById('join-code-input').value)" class="px-4 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer shrink-0">入座</button>
+                <input id="join-code-input" value="${State.inviteCode}" inputmode="numeric" maxlength="6" placeholder="输入 6 位数字房号" class="flex-1 min-w-0 h-9 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                <button onclick="RoomCtrl.joinRoom(document.getElementById('join-code-input').value)" ${State.joining ? 'disabled' : ''} class="px-4 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer shrink-0 disabled:opacity-60">
+                  ${State.joining ? '连接中...' : '入座'}
+                </button>
               </div>
             </div>
-
-            ${recentRooms.length > 0 ? `
-              <div class="space-y-2">
-                <div class="text-xs font-semibold text-[var(--muted-foreground)] px-0.5">最近牌桌</div>
-                ${recentRooms.map(r => `
-                  <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2">
-                        <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[var(--content)]">#${r.code}</span>
-                        <span class="text-xs font-medium">${r.players.length}/${r.maxPlayers}人 · ${r.includeJokers ? '含万能牌' : '纯数字'}</span>
-                      </div>
-                      <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${r.status === 'playing' ? '对局进行中' : '候场等待中'}</div>
-                    </div>
-                    <button onclick="RoomCtrl.joinRoom('${r.code}')" class="px-3 h-8 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer shrink-0">进入</button>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
           </div>
         `;
       },
@@ -1063,6 +1273,14 @@
       // --- ROOM LOBBY VIEW ---
       renderRoom() {
         const r = State.room;
+        const isHost = P2PNet.isHost();
+        const netSt = P2PNet.getStatus();
+        const netText = netSt === 'online'
+          ? (isHost ? '🟢 联机通道已就绪，把链接发给好友即可入座' : '🟢 已连接到房主牌桌，等待房主发牌')
+          : netSt === 'connecting'
+            ? '🟡 正在建立跨设备联机通道...'
+            : '🔴 联机通道未就绪（仍可添加 AI 本地开玩）';
+
         const seatsHtml = [];
         for (let i = 0; i < r.maxPlayers; i++) {
           const p = r.players[i];
@@ -1075,19 +1293,24 @@
                     <div class="text-xs font-semibold flex items-center gap-1.5">
                       <span class="truncate">${p.name}</span>
                       ${p.id === r.hostId ? '<span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px]">桌主</span>' : ''}
+                      ${p.id === State.me.id ? '<span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--primary)] text-[10px]">我</span>' : ''}
                       ${p.isBot ? '<span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] text-[10px]">逻辑AI</span>' : ''}
                     </div>
                     <div class="text-xs text-[var(--success)]">已入座准备</div>
                   </div>
                 </div>
-                ${p.id !== r.hostId ? `<button onclick="RoomCtrl.removePlayer('${p.id}')" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1 cursor-pointer">移除</button>` : ''}
+                ${isHost && p.id !== r.hostId ? `<button onclick="RoomCtrl.removePlayer('${p.id}')" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1 cursor-pointer">移除</button>` : ''}
               </div>
             `);
           } else {
-            seatsHtml.push(`
+            seatsHtml.push(isHost ? `
               <button onclick="RoomCtrl.addBot()" class="rounded-2xl border border-dashed border-[var(--border)] h-[60px] flex items-center justify-center text-xs text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition cursor-pointer">
-                + 添加逻辑推理 AI（或等待好友输入房号）
+                空位 · 等待好友加入（点此可补位 1 名 AI）
               </button>
+            ` : `
+              <div class="rounded-2xl border border-dashed border-[var(--border)] h-[60px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">
+                空位 · 等待其他好友加入
+              </div>
             `);
           }
         }
@@ -1095,25 +1318,31 @@
         return `
           <div class="p-4 flex-1 flex flex-col gap-4">
             <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--content)] text-[var(--foreground)]">${netText}</div>
+
+              <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="text-xs text-[var(--muted-foreground)]">房间号（点击复制分享）</div>
-                  <button onclick="UI.copyCode('${r.code}')" class="font-mono text-2xl font-bold tracking-widest mt-0.5 cursor-pointer">${r.code}</button>
+                  <div class="text-xs text-[var(--muted-foreground)]">房间号</div>
+                  <div class="font-mono text-2xl font-bold tracking-widest mt-0.5">${r.code}</div>
                 </div>
-                <button onclick="UI.copyCode('${r.code}')" class="px-3 h-8 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium cursor-pointer">复制房号</button>
+                <div class="flex gap-1.5">
+                  <button onclick="UI.copyInviteLink('${r.code}')" class="px-3 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer shadow-sm">复制邀请链接</button>
+                  <button onclick="UI.copyCode('${r.code}')" class="px-2.5 h-9 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium cursor-pointer">房号</button>
+                </div>
               </div>
+
               <div class="pt-3 border-t border-[var(--border)] space-y-2.5 text-xs">
                 <div class="flex items-center justify-between">
                   <span class="text-[var(--muted-foreground)]">牌桌人数</span>
                   <div class="flex gap-1.5">
                     ${[2, 3, 4].map(n => `
-                      <button onclick="RoomCtrl.setMaxPlayers(${n})" class="px-3 py-1 rounded-lg font-medium cursor-pointer ${r.maxPlayers === n ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">${n}人</button>
+                      <button onclick="RoomCtrl.setMaxPlayers(${n})" ${!isHost ? 'disabled' : ''} class="px-3 py-1 rounded-lg font-medium ${isHost ? 'cursor-pointer' : 'opacity-70'} ${r.maxPlayers === n ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">${n}人</button>
                     `).join('')}
                   </div>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-[var(--muted-foreground)]">加入万能牌「-」(黑/白各1枚)</span>
-                  <button onclick="RoomCtrl.toggleJokers()" class="px-3 py-1 rounded-lg font-semibold cursor-pointer ${r.includeJokers ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">
+                  <button onclick="RoomCtrl.toggleJokers()" ${!isHost ? 'disabled' : ''} class="px-3 py-1 rounded-lg font-semibold ${isHost ? 'cursor-pointer' : 'opacity-70'} ${r.includeJokers ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">
                     ${r.includeJokers ? '已开启' : '已关闭'}
                   </button>
                 </div>
@@ -1127,9 +1356,15 @@
 
             <div class="mt-auto pt-2 flex gap-2">
               <button onclick="RoomCtrl.leaveRoom()" class="px-4 h-11 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium cursor-pointer">离开</button>
-              <button onclick="RoomCtrl.startGame()" class="flex-1 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer hover:opacity-90">
-                开始发牌 (${r.players.length}人)
-              </button>
+              ${isHost ? `
+                <button onclick="RoomCtrl.startGame()" class="flex-1 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer hover:opacity-90">
+                  开始发牌 (${r.players.length}人)
+                </button>
+              ` : `
+                <div class="flex-1 h-11 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex items-center justify-center font-medium">
+                  等待桌主点击开始发牌...
+                </div>
+              `}
             </div>
           </div>
         `;
@@ -1139,6 +1374,7 @@
       renderGameTable() {
         const r = State.room;
         const gs = r.gameState;
+        const isHost = P2PNet.isHost();
         const cur = r.players[gs.turnIndex];
         const isMyTurn = gs.phase !== 'gameover' && cur?.id === State.me.id;
         const canGuessNow = isMyTurn && (gs.phase === 'guess' || gs.phase === 'after_correct');
@@ -1170,7 +1406,6 @@
                 <span class="text-amber-100/65 font-mono">余 ${hand.filter(t => !t.revealed).length}/${hand.length} 暗牌</span>
               </div>
 
-              <!-- Tiles seated on Wooden Rack -->
               <div class="px-3 pt-1 pb-2">
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1.5 pb-1">
                   ${hand.map((tile, idx) => {
@@ -1193,9 +1428,8 @@
           `;
         }).join('');
 
-        // My Hand on Front Wooden Rack
         let myHandHtml = '';
-        if (isMyTurn && gs.phase === 'place_joker' && State.pendingJokerTile) {
+        if (isMyTurn && gs.phase === 'place_joker' && gs.pendingJokerTile) {
           const slots = [];
           for (let i = 0; i <= myHand.length; i++) {
             slots.push(`
@@ -1228,20 +1462,12 @@
           <div class="wood-frame p-1.5 flex-1 flex flex-col min-h-[calc(100vh-48px)]">
             <div class="felt-surface rounded-xl flex-1 flex flex-col text-[#f5ecd7] overflow-hidden">
 
-              <!-- Opponents Racks -->
-              <div class="p-3 space-y-2.5">
-                ${oppHtml}
-              </div>
+              <div class="p-3 space-y-2.5">${oppHtml}</div>
 
-              <!-- Center Felt Area: Stacked Physical Draw Piles + Brass Prompt -->
               <div class="px-3 py-2 flex-1 flex flex-col items-center justify-center gap-3.5">
-                <div class="w-full brass-pill rounded-xl px-3 py-2 text-xs text-center font-medium">
-                  ${stepPrompt}
-                </div>
+                <div class="w-full brass-pill rounded-xl px-3 py-2 text-xs text-center font-medium">${stepPrompt}</div>
 
-                <!-- Physical 3D Stacked Draw Piles -->
                 <div class="flex items-center justify-center gap-7 py-2">
-                  <!-- Black Tile Stack -->
                   <button onclick="GameCtrl.drawFromPool('black')" ${!canDrawBlack ? 'disabled' : ''} class="group flex flex-col items-center gap-2.5 ${canDrawBlack ? 'cursor-pointer' : 'opacity-65'}">
                     <div class="w-12 h-[66px] rounded-[7px] dv-tile dv-tile-black ${gs.pools.black.length > 0 ? 'pile-stack-black' : 'opacity-35'} flex items-center justify-center transition ${canDrawBlack ? 'group-hover:-translate-y-1.5 ring-2 ring-amber-300/80' : ''}">
                       ${this.tileBackEmblem(true)}
@@ -1251,14 +1477,12 @@
                     </div>
                   </button>
 
-                  <!-- Center Brass Divider Emblem -->
                   <div class="flex flex-col items-center gap-1 opacity-55">
                     <div class="w-px h-6 bg-amber-300/40"></div>
                     <span class="text-[11px] font-serif tracking-widest text-amber-200">VS</span>
                     <div class="w-px h-6 bg-amber-300/40"></div>
                   </div>
 
-                  <!-- White Tile Stack -->
                   <button onclick="GameCtrl.drawFromPool('white')" ${!canDrawWhite ? 'disabled' : ''} class="group flex flex-col items-center gap-2.5 ${canDrawWhite ? 'cursor-pointer' : 'opacity-65'}">
                     <div class="w-12 h-[66px] rounded-[7px] dv-tile dv-tile-white ${gs.pools.white.length > 0 ? 'pile-stack-white' : 'opacity-35'} flex items-center justify-center transition ${canDrawWhite ? 'group-hover:-translate-y-1.5 ring-2 ring-amber-300/80' : ''}">
                       ${this.tileBackEmblem(false)}
@@ -1269,14 +1493,12 @@
                   </button>
                 </div>
 
-                <!-- Compact Tabletop Log Bar -->
                 <button onclick="UI.openLogModal()" class="w-full rounded-xl bg-black/30 border border-amber-200/15 px-3 py-1.5 flex items-center justify-between gap-2 text-xs text-amber-100/85 hover:bg-black/40 cursor-pointer">
                   <span class="truncate">${latestLog}</span>
                   <span class="text-amber-300/75 shrink-0">战报(${gs.logs.length}) ▸</span>
                 </button>
               </div>
 
-              <!-- My Front Wooden Tile Rack -->
               <div class="bg-black/35 border-t border-amber-200/20 px-3.5 pt-3 pb-3.5 space-y-2.5">
                 <div class="flex items-center justify-between text-xs">
                   <div class="flex items-center gap-1.5 font-semibold">
@@ -1288,9 +1510,7 @@
                 </div>
 
                 <div>
-                  <div class="flex items-start gap-2 overflow-x-auto no-scrollbar pt-2 pb-1.5">
-                    ${myHandHtml}
-                  </div>
+                  <div class="flex items-start gap-2 overflow-x-auto no-scrollbar pt-2 pb-1.5">${myHandHtml}</div>
                   <div class="wood-rack h-3.5 rounded-full -mt-1.5"></div>
                 </div>
 
@@ -1300,12 +1520,14 @@
                   </button>
                 ` : ''}
 
-                ${gs.phase === 'gameover' ? `
+                ${gs.phase === 'gameover' ? (isHost ? `
                   <div class="flex gap-2">
                     <button onclick="RoomCtrl.returnToRoom()" class="px-4 h-10 rounded-xl bg-black/40 border border-amber-200/25 text-amber-100 text-xs font-semibold cursor-pointer">返回房间</button>
                     <button onclick="RoomCtrl.startGame()" class="flex-1 h-10 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-neutral-950 text-xs font-bold cursor-pointer shadow-md">再来一局</button>
                   </div>
-                ` : ''}
+                ` : `
+                  <div class="text-center text-xs text-amber-200/80 py-1">等待桌主开启下一局...</div>
+                `) : ''}
               </div>
 
             </div>
@@ -1369,9 +1591,7 @@
                   <button onclick="UI.confirmGuess('${targetId}', ${tileIndex}, '${k}')" class="h-11 rounded-xl text-base font-bold border transition cursor-pointer ${
                     ruledOut
                       ? 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] opacity-40 line-through'
-                      : (isBlack
-                          ? 'dv-tile-black hover:brightness-125'
-                          : 'dv-tile-white hover:brightness-95')
+                      : (isBlack ? 'dv-tile-black hover:brightness-125' : 'dv-tile-white hover:brightness-95')
                   }" style="font-family: Georgia, serif;">
                     ${k === '-' ? '- 万能' : k}
                   </button>
@@ -1410,7 +1630,7 @@
               <button onclick="UI.closeModal()" class="text-[var(--muted-foreground)] cursor-pointer">关闭</button>
             </div>
             <ol class="list-decimal list-inside space-y-2 text-[var(--muted-foreground)] leading-relaxed">
-              <li><strong>实体牌组</strong>：黑、白两色各 0–11 数字牌（共 24 枚），开启万能牌后各增 1 枚「-」。</li>
+              <li><strong>好友联机</strong>：房主建房后点「复制邀请链接」发给好友，好友点开即可跨手机实时入座（免登录）。</li>
               <li><strong>立牌顺序</strong>：手牌按<strong>从左到右递增</strong>立在木架上；数字相同时<strong>黑在白左</strong>；万能牌「-」可插任意位置。</li>
               <li><strong>回合行动</strong>：先从中央牌堆摸 1 枚黑或白牌，再点击任意对手的一枚立牌猜数字。</li>
               <li><strong>破译成功</strong>：对手该牌<strong>倒牌明示</strong>！你可以继续猜牌，或点击「见好就收」结束回合。</li>
@@ -1439,14 +1659,26 @@
       saveProfile() {
         const val = document.getElementById('profile-name-input')?.value.trim();
         if (val) State.me.name = val;
+        try { localStorage.setItem('dv_profile_v1', JSON.stringify(State.me)); } catch (_) {}
         if (State.room) {
-          const p = State.room.players.find(x => x.id === State.me.id);
-          if (p) { p.name = State.me.name; p.avatar = State.me.avatar; }
-          RoomCtrl.sync();
+          if (P2PNet.isHost()) {
+            const p = State.room.players.find(x => x.id === State.me.id);
+            if (p) { p.name = State.me.name; p.avatar = State.me.avatar; }
+            RoomCtrl.sync();
+          } else {
+            P2PNet.sendProfileUpdate(State.me);
+          }
         }
         this.closeModal();
         this.render();
-        showToast('已更新玩家信息');
+        showToast('已更新玩家昵称与头像');
+      },
+
+      copyInviteLink(code) {
+        const base = window.location.origin + window.location.pathname;
+        const url = `${base}?room=${code}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+        showToast('邀请链接已复制，直接发到微信群即可！');
       },
 
       copyCode(code) {
