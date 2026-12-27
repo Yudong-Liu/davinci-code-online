@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>达芬奇密码 · 实体质感在线桌游</title>
+  <title>达芬奇密码 · Da Vinci Code</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
@@ -38,494 +38,202 @@
         --error: #dc2626;
       }
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; padding: 0; }
-
-    /* Walnut Wood Frame + Woven Baize Felt + Brass Accents */
     .wood-frame {
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 220, 175, 0.03) 0px,
-          rgba(255, 220, 175, 0.03) 2px,
-          transparent 2px,
-          transparent 7px
-        ),
-        linear-gradient(135deg, #4b2e1e 0%, #341e12 48%, #26150c 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 226, 180, 0.16), 0 12px 32px rgba(0, 0, 0, 0.45);
+      background: repeating-linear-gradient(90deg, rgba(255,220,175,0.03) 0 2px, transparent 2px 7px), linear-gradient(135deg, #4b2e1e 0%, #341e12 48%, #26150c 100%);
+      box-shadow: inset 0 1px 0 rgba(255,226,180,0.16), 0 12px 32px rgba(0,0,0,0.45);
     }
-
     .felt-surface {
       background-color: #16372e;
       background-image:
-        radial-gradient(ellipse 75% 55% at 50% 38%, rgba(255, 241, 198, 0.12) 0%, rgba(255, 241, 198, 0.03) 45%, transparent 72%),
+        radial-gradient(ellipse 75% 55% at 50% 38%, rgba(255,241,198,0.12) 0%, rgba(255,241,198,0.03) 45%, transparent 72%),
         radial-gradient(ellipse at 50% 50%, #1d4a3e 0%, #14352c 58%, #0b201b 100%),
         url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
-      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.18);
+      box-shadow: inset 0 0 42px rgba(0,0,0,0.55), inset 0 1px 0 rgba(212,175,55,0.18);
     }
-
     .wood-rack {
       background: linear-gradient(180deg, #5c3a25 0%, #3d2416 42%, #29170d 100%);
-      border-top: 1px solid rgba(255, 224, 178, 0.22);
-      border-bottom: 2px solid #180d07;
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(0, 0, 0, 0.35);
+      border-top: 1px solid rgba(255,224,178,0.22); border-bottom: 2px solid #180d07;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.55), inset 0 2px 4px rgba(0,0,0,0.35);
     }
-
-    .brass-pill {
-      background: linear-gradient(180deg, rgba(218, 182, 92, 0.2) 0%, rgba(160, 122, 42, 0.14) 100%);
-      border: 1px solid rgba(226, 192, 108, 0.38);
-      color: #f4dfaa;
-      box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.22);
-    }
-
-    /* 3D Molded Resin Tiles */
+    .brass-pill { background: linear-gradient(180deg, rgba(218,182,92,0.2) 0%, rgba(160,122,42,0.14) 100%); border: 1px solid rgba(226,192,108,0.38); color: #f4dfaa; }
     .tile-perspective { perspective: 520px; }
-
-    .dv-tile {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 180ms ease;
-      user-select: none;
-      font-family: Georgia, 'Times New Roman', serif;
-    }
-
+    .dv-tile { position: relative; transform-style: preserve-3d; transition: transform 220ms cubic-bezier(0.22,1,0.36,1), box-shadow 220ms ease; user-select: none; font-family: Georgia, 'Times New Roman', serif; }
     .dv-tile-black {
-      background: linear-gradient(168deg, #37373e 0%, #202025 38%, #131317 100%);
-      color: #f6f0e2;
-      border-top: 3px solid #52525c;
-      border-left: 1px solid #3c3c44;
-      border-right: 1px solid #1a1a1f;
-      border-bottom: 5px solid #070709;
-      box-shadow:
-        0 9px 14px -3px rgba(0, 0, 0, 0.72),
-        0 3px 4px rgba(0, 0, 0, 0.5),
-        inset 0 1px 1px rgba(255, 255, 255, 0.14);
-      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85), 0 1px 1px rgba(255, 255, 255, 0.12);
+      background: linear-gradient(168deg, #37373e 0%, #202025 38%, #131317 100%); color: #f6f0e2;
+      border-top: 3px solid #52525c; border-left: 1px solid #3c3c44; border-right: 1px solid #1a1a1f; border-bottom: 5px solid #070709;
+      box-shadow: 0 9px 14px -3px rgba(0,0,0,0.72), 0 3px 4px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.14);
     }
-
     .dv-tile-white {
-      background: linear-gradient(168deg, #ffffff 0%, #f5f1e8 48%, #e4ddd0 100%);
-      color: #1c1917;
-      border-top: 3px solid #ffffff;
-      border-left: 1px solid #ebe6dc;
-      border-right: 1px solid #cfc7b8;
-      border-bottom: 5px solid #a89f8f;
-      box-shadow:
-        0 9px 14px -3px rgba(0, 0, 0, 0.52),
-        0 3px 4px rgba(0, 0, 0, 0.32),
-        inset 0 1px 2px rgba(255, 255, 255, 0.9);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: linear-gradient(168deg, #ffffff 0%, #f5f1e8 48%, #e4ddd0 100%); color: #1c1917;
+      border-top: 3px solid #ffffff; border-left: 1px solid #ebe6dc; border-right: 1px solid #cfc7b8; border-bottom: 5px solid #a89f8f;
+      box-shadow: 0 9px 14px -3px rgba(0,0,0,0.52), 0 3px 4px rgba(0,0,0,0.32), inset 0 1px 2px rgba(255,255,255,0.9);
     }
-
-    .dv-tile::before {
-      content: '';
-      position: absolute;
-      inset: 2px 3px auto 3px;
-      height: 36%;
-      border-radius: 5px 5px 10px 10px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
-    }
-
+    .dv-tile::before { content: ''; position: absolute; inset: 2px 3px auto 3px; height: 36%; border-radius: 5px 5px 10px 10px; background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 100%); pointer-events: none; }
     .dv-tile-clickable { cursor: pointer; }
-    .dv-tile-clickable:hover {
-      transform: translateY(-7px) scale(1.045);
-      box-shadow:
-        0 16px 24px -4px rgba(0, 0, 0, 0.7),
-        0 0 0 2px rgba(238, 198, 92, 0.85);
-    }
-
-    .dv-tile-revealed {
-      transform: rotateX(24deg) translateY(4px) scale(0.96);
-      border-top-width: 1.5px;
-      border-bottom-width: 2px;
-      box-shadow:
-        0 3px 6px rgba(0, 0, 0, 0.45),
-        inset 0 0 0 1px rgba(16, 185, 129, 0.35);
-      filter: saturate(0.95);
-    }
-
-    .pile-stack-black {
-      box-shadow:
-        0 3px 0 #101014,
-        0 4px 0 #34343b,
-        0 7px 0 #0d0d10,
-        0 8px 0 #2d2d34,
-        0 14px 20px rgba(0, 0, 0, 0.65);
-    }
-    .pile-stack-white {
-      box-shadow:
-        0 3px 0 #c6beb0,
-        0 4px 0 #f2ede3,
-        0 7px 0 #b4ab9c,
-        0 8px 0 #ece6da,
-        0 14px 20px rgba(0, 0, 0, 0.48);
-    }
-
-    @keyframes turnLamp {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 192, 86, 0.5), inset 0 0 18px rgba(234, 192, 86, 0.08); }
-      50% { box-shadow: 0 0 0 4px rgba(234, 192, 86, 0.05), inset 0 0 26px rgba(234, 192, 86, 0.18); }
-    }
+    .dv-tile-clickable:hover { transform: translateY(-7px) scale(1.045); box-shadow: 0 16px 24px -4px rgba(0,0,0,0.7), 0 0 0 2px rgba(238,198,92,0.85); }
+    .dv-tile-revealed { transform: rotateX(24deg) translateY(4px) scale(0.96); border-top-width: 1.5px; border-bottom-width: 2px; box-shadow: 0 3px 6px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(16,185,129,0.35); }
+    .pile-stack-black { box-shadow: 0 3px 0 #101014, 0 4px 0 #34343b, 0 7px 0 #0d0d10, 0 8px 0 #2d2d34, 0 14px 20px rgba(0,0,0,0.65); }
+    .pile-stack-white { box-shadow: 0 3px 0 #c6beb0, 0 4px 0 #f2ede3, 0 7px 0 #b4ab9c, 0 8px 0 #ece6da, 0 14px 20px rgba(0,0,0,0.48); }
+    @keyframes turnLamp { 0%, 100% { box-shadow: 0 0 0 0 rgba(234,192,86,0.5); } 50% { box-shadow: 0 0 0 4px rgba(234,192,86,0.05); } }
     .turn-glow { animation: turnLamp 2s ease-in-out infinite; }
-
-    @keyframes tileDrop {
-      0% { transform: translateY(-10px) scale(0.92); opacity: 0; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
-    }
-    .tile-drop { animation: tileDrop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    @keyframes shakeWrong {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-5px); }
-      45% { transform: translateX(5px); }
-      70% { transform: translateX(-3px); }
-    }
+    @keyframes tileDrop { 0% { transform: translateY(-10px) scale(0.92); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+    .tile-drop { animation: tileDrop 220ms cubic-bezier(0.22,1,0.36,1) forwards; }
+    @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
     .shake-wrong { animation: shakeWrong 320ms ease; }
-
     .no-scrollbar { scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex justify-center">
-
   <div id="app" class="w-full max-w-[520px] min-h-screen bg-[var(--background)] sm:border-x sm:border-[var(--border)] flex flex-col relative">
-
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-3.5 h-12 flex items-center justify-between gap-2 shrink-0">
-      <div class="flex items-center gap-2 min-w-0">
-        <button id="btn-back" onclick="UI.handleBack()" class="hidden w-8 h-8 rounded-full hover:bg-[var(--content)] flex items-center justify-center cursor-pointer" title="返回">
+    <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-3 h-12 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button id="btn-back" onclick="UI.handleBack()" class="w-8 h-8 rounded-full hover:bg-[var(--content)] flex items-center justify-center cursor-pointer" title="Back">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <h1 id="nav-title" class="text-[15px] font-bold tracking-tight truncate">达芬奇密码 · 在线联机版</h1>
+        <h1 id="nav-title" class="text-[14px] font-bold tracking-tight truncate">达芬奇密码</h1>
       </div>
-
-      <div class="flex items-center rounded-full border border-[var(--border)] bg-[var(--content)] px-2.5 h-7 gap-2 shrink-0">
-        <span id="net-badge" class="w-2 h-2 rounded-full bg-[var(--muted-foreground)] inline-block" title="联机状态"></span>
-        <button onclick="SoundFX.toggle()" id="btn-sound" class="text-xs text-[var(--foreground)] hover:opacity-80 cursor-pointer" title="开关音效">🔊</button>
+      <div class="flex items-center rounded-full border border-[var(--border)] bg-[var(--content)] px-2 h-7 gap-1.5 shrink-0">
+        <span id="net-badge" class="w-2 h-2 rounded-full bg-[var(--muted-foreground)] inline-block"></span>
+        <button onclick="I18n.toggle()" id="btn-lang" class="text-xs font-semibold text-[var(--primary)] cursor-pointer">EN</button>
         <span class="w-px h-3.5 bg-[var(--border)]"></span>
-        <button onclick="UI.openRulesModal()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">规则</button>
+        <button onclick="SoundFX.toggle()" id="btn-sound" class="text-xs cursor-pointer">🔊</button>
         <span class="w-px h-3.5 bg-[var(--border)]"></span>
-        <button onclick="UI.openProfileModal()" id="nav-player-name" class="text-xs font-medium text-[var(--foreground)] cursor-pointer truncate max-w-[64px]">侦探玩家</button>
+        <button onclick="UI.openRulesModal()" id="btn-rules" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">规则</button>
+        <span class="w-px h-3.5 bg-[var(--border)]"></span>
+        <button onclick="UI.openProfileModal()" id="nav-player-name" class="text-xs font-medium cursor-pointer truncate max-w-[56px]">侦探</button>
       </div>
     </header>
-
-    <!-- Main View -->
     <main id="main-content" class="flex-1 flex flex-col min-w-0"></main>
-
-    <!-- Toast -->
     <div id="toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2 rounded-full bg-[#1c1917] text-[#f5ecd7] border border-amber-400/40 text-xs font-medium shadow-xl opacity-0 transition-opacity duration-200 max-w-[90%] text-center"></div>
-
-    <!-- Modal Overlay -->
     <div id="modal-root" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4"></div>
   </div>
 
   <script>
-    // =========================================================================
-    // 0. SYNTHESIZED PHYSICAL TABLETOP AUDIO (Web Audio API)
-    // =========================================================================
-    const SoundFX = (() => {
-      let ctx = null;
-      let enabled = true;
-
-      function getCtx() {
-        if (!enabled) return null;
-        try {
-          if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-          if (ctx.state === 'suspended') ctx.resume();
-          return ctx;
-        } catch (_) { return null; }
-      }
-
-      function playClick(freq = 1150, duration = 0.045, gainVal = 0.22, delay = 0) {
-        const c = getCtx();
-        if (!c) return;
-        const t = c.currentTime + delay;
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, t);
-        osc.frequency.exponentialRampToValueAtTime(freq * 0.42, t + duration);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(gainVal, t + 0.004);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start(t);
-        osc.stop(t + duration + 0.01);
-      }
-
-      function playTone(freq, duration = 0.22, gainVal = 0.14, delay = 0, type = 'sine') {
-        const c = getCtx();
-        if (!c) return;
-        const t = c.currentTime + delay;
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(gainVal, t + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start(t);
-        osc.stop(t + duration + 0.02);
-      }
-
+    const I18n = (() => {
+      const KEY = 'party_hub_lang_v1';
+      const urlLang = new URLSearchParams(location.search).get('lang');
+      let lang = (urlLang === 'en' || urlLang === 'zh') ? urlLang : (localStorage.getItem(KEY) || 'zh');
+      try { localStorage.setItem(KEY, lang); } catch (_) {}
       return {
+        get: () => lang, isEn: () => lang === 'en',
+        t: (zh, en) => (lang === 'en' ? en : zh),
+        logText: (entry) => (typeof entry === 'string' ? entry : (lang === 'en' ? (entry.en || entry.text) : (entry.zh || entry.text))),
         toggle() {
-          enabled = !enabled;
-          const btn = document.getElementById('btn-sound');
-          if (btn) btn.textContent = enabled ? '🔊' : '🔇';
-          showToast(enabled ? '已开启实体牌桌音效' : '已静音');
-          if (enabled) this.tileDraw();
-        },
-        tileDraw() {
-          playClick(920, 0.035, 0.18, 0);
-          playClick(1480, 0.04, 0.16, 0.055);
-        },
-        tileKnockCorrect() {
-          playClick(1620, 0.04, 0.22, 0);
-          playClick(780, 0.05, 0.15, 0.045);
-          playTone(587.33, 0.18, 0.11, 0.06);
-          playTone(880.0, 0.26, 0.12, 0.14);
-        },
-        tileWrongThud() {
-          playClick(260, 0.09, 0.28, 0);
-          playTone(196, 0.22, 0.14, 0.05, 'triangle');
-        },
-        victory() {
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.35, 0.13, i * 0.09));
+          lang = lang === 'en' ? 'zh' : 'en';
+          try { localStorage.setItem(KEY, lang); } catch (_) {}
+          UI.render();
+          showToast(lang === 'en' ? 'Switched to English' : '已切换为中文');
         }
       };
     })();
+    const t = I18n.t;
 
-    // =========================================================================
-    // 1. P2P MULTIPLAYER NETWORK LAYER (PeerJS WebRTC - Cross-Device Online!)
-    //    Host-authoritative room sync: friends join via 6-digit code or URL
-    // =========================================================================
+    const SoundFX = (() => {
+      let ctx = null, enabled = true;
+      function getCtx() { if (!enabled) return null; try { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; } catch (_) { return null; } }
+      function playClick(freq = 1150, d = 0.045, g = 0.22, delay = 0) {
+        const c = getCtx(); if (!c) return;
+        const tm = c.currentTime + delay, o = c.createOscillator(), gn = c.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(freq, tm); o.frequency.exponentialRampToValueAtTime(freq * 0.42, tm + d);
+        gn.gain.setValueAtTime(0.001, tm); gn.gain.linearRampToValueAtTime(g, tm + 0.004); gn.gain.exponentialRampToValueAtTime(0.001, tm + d);
+        o.connect(gn); gn.connect(c.destination); o.start(tm); o.stop(tm + d + 0.01);
+      }
+      function playTone(freq, d = 0.22, g = 0.14, delay = 0, type = 'sine') {
+        const c = getCtx(); if (!c) return;
+        const tm = c.currentTime + delay, o = c.createOscillator(), gn = c.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, tm);
+        gn.gain.setValueAtTime(0.001, tm); gn.gain.linearRampToValueAtTime(g, tm + 0.015); gn.gain.exponentialRampToValueAtTime(0.001, tm + d);
+        o.connect(gn); gn.connect(c.destination); o.start(tm); o.stop(tm + d + 0.02);
+      }
+      return {
+        toggle() { enabled = !enabled; document.getElementById('btn-sound').textContent = enabled ? '🔊' : '🔇'; showToast(enabled ? t('已开启实体音效','Sound ON') : t('已静音','Muted')); },
+        tileDraw() { playClick(920, 0.035, 0.18, 0); playClick(1480, 0.04, 0.16, 0.055); },
+        tileKnockCorrect() { playClick(1620, 0.04, 0.22, 0); playClick(780, 0.05, 0.15, 0.045); playTone(587.33, 0.18, 0.11, 0.06); playTone(880, 0.26, 0.12, 0.14); },
+        tileWrongThud() { playClick(260, 0.09, 0.28, 0); playTone(196, 0.22, 0.14, 0.05, 'triangle'); },
+        victory() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.35, 0.13, i * 0.09)); }
+      };
+    })();
+
     const P2PNet = (() => {
       const PREFIX = 'dvcode-v1-';
-      let peer = null;
-      let role = 'none'; // 'none' | 'host' | 'guest'
-      let status = 'idle'; // 'idle' | 'connecting' | 'online' | 'error'
-      let hostConn = null; // used by guest
-      const guestConns = new Map(); // peerId -> DataConnection (used by host)
-
-      function setStatus(nextStatus) {
-        status = nextStatus;
-        const badge = document.getElementById('net-badge');
-        if (!badge) return;
-        const colors = {
-          idle: 'var(--muted-foreground)',
-          connecting: 'var(--warning)',
-          online: 'var(--success)',
-          error: 'var(--error)'
-        };
-        const titles = {
-          idle: '未联机',
-          connecting: '正在连接联机网络...',
-          online: role === 'host' ? '房主联机中（好友可随时加入）' : '已连接到房主牌桌',
-          error: '联机网络异常（可继续本地/AI游玩）'
-        };
-        badge.style.background = colors[nextStatus] || colors.idle;
-        badge.title = titles[nextStatus] || '';
+      let peer = null, role = 'none', status = 'idle', hostConn = null;
+      const guestConns = new Map();
+      function setStatus(s) {
+        status = s; const b = document.getElementById('net-badge'); if (!b) return;
+        b.style.background = ({ idle: 'var(--muted-foreground)', connecting: 'var(--warning)', online: 'var(--success)', error: 'var(--error)' })[s];
       }
-
       function destroy() {
-        guestConns.forEach(c => { try { c.close(); } catch (_) {} });
-        guestConns.clear();
+        guestConns.forEach(c => { try { c.close(); } catch (_) {} }); guestConns.clear();
         if (hostConn) { try { hostConn.close(); } catch (_) {} hostConn = null; }
         if (peer) { try { peer.destroy(); } catch (_) {} peer = null; }
-        role = 'none';
-        setStatus('idle');
+        role = 'none'; setStatus('idle');
       }
-
       function hostRoom(code) {
-        destroy();
-        if (typeof Peer === 'undefined') {
-          setStatus('error');
-          return;
-        }
-        role = 'host';
-        setStatus('connecting');
+        destroy(); if (typeof Peer === 'undefined') { setStatus('error'); return; }
+        role = 'host'; setStatus('connecting');
         peer = new Peer(PREFIX + code, { debug: 0 });
-
-        peer.on('open', () => {
-          setStatus('online');
-          UI.render();
-        });
-
+        peer.on('open', () => { setStatus('online'); UI.render(); });
         peer.on('connection', (conn) => {
-          conn.on('open', () => {
-            guestConns.set(conn.peer, conn);
-          });
+          conn.on('open', () => guestConns.set(conn.peer, conn));
           conn.on('data', (msg) => {
             if (!State.room) return;
             if (msg.type === 'join') {
-              const p = msg.player;
-              const existing = State.room.players.find(x => x.id === p.id);
-              if (existing) {
-                existing.name = p.name;
-                existing.avatar = p.avatar;
-                showToast(`${p.name} 重新连接回到牌桌`);
-              } else if (State.room.players.length < State.room.maxPlayers && State.room.status === 'waiting') {
-                State.room.players.push({
-                  id: p.id, name: p.name, avatar: p.avatar, isBot: false, eliminated: false
-                });
-                SoundFX.tileDraw();
-                showToast(`🎉 ${p.name} 加入了牌桌！`);
-              } else {
-                conn.send({ type: 'join_rejected', reason: State.room.status === 'playing' ? '该房间对局已开始' : '该房间已满员' });
-                return;
-              }
-              broadcastRoom(State.room);
-              UI.render();
+              const p = msg.player, ex = State.room.players.find(x => x.id === p.id);
+              if (ex) { ex.name = p.name; ex.avatar = p.avatar; showToast(t(`${p.name} 回到牌桌`, `${p.name} rejoined`)); }
+              else if (State.room.players.length < State.room.maxPlayers && State.room.status === 'waiting') {
+                State.room.players.push({ id: p.id, name: p.name, avatar: p.avatar, isBot: false, eliminated: false });
+                SoundFX.tileDraw(); showToast(t(`🎉 ${p.name} 加入牌桌！`, `🎉 ${p.name} joined!`));
+              } else { conn.send({ type: 'join_rejected', reason: State.room.status === 'playing' ? t('对局已开始','Already started') : t('房间已满','Room full') }); return; }
+              broadcastRoom(State.room); UI.render();
             } else if (msg.type === 'profile_update') {
-              const target = State.room.players.find(x => x.id === msg.player.id);
-              if (target) {
-                target.name = msg.player.name;
-                target.avatar = msg.player.avatar;
-                broadcastRoom(State.room);
-                UI.render();
-              }
-            } else if (msg.type === 'action') {
-              // Execute guest's game action authoritatively on Host
-              GameCtrl.handleRemoteAction(msg.senderId, msg.method, msg.args || []);
-            }
+              const tgt = State.room.players.find(x => x.id === msg.player.id);
+              if (tgt) { tgt.name = msg.player.name; tgt.avatar = msg.player.avatar; broadcastRoom(State.room); UI.render(); }
+            } else if (msg.type === 'action') GameCtrl.handleRemoteAction(msg.senderId, msg.method, msg.args || []);
           });
-          conn.on('close', () => {
-            guestConns.delete(conn.peer);
-          });
+          conn.on('close', () => guestConns.delete(conn.peer));
         });
-
-        peer.on('error', (err) => {
-          console.warn('PeerJS host error:', err);
-          setStatus('error');
-        });
+        peer.on('error', () => setStatus('error'));
       }
-
-      function joinRoom(code, onSuccess, onFail) {
-        destroy();
-        if (typeof Peer === 'undefined') {
-          onFail && onFail('联机组件加载失败，请检查网络后刷新重试');
-          return;
-        }
-        role = 'guest';
-        setStatus('connecting');
-        peer = new Peer({ debug: 0 });
-        let settled = false;
-
-        const timeout = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            setStatus('error');
-            onFail && onFail('连接房间超时，请确认房号正确且房主在线');
-          }
-        }, 12000);
-
+      function joinRoom(code, onOk, onErr) {
+        destroy(); if (typeof Peer === 'undefined') return onErr && onErr(t('联机组件未加载','Network error'));
+        role = 'guest'; setStatus('connecting'); peer = new Peer({ debug: 0 }); let done = false;
+        const timer = setTimeout(() => { if (!done) { done = true; setStatus('error'); onErr && onErr(t('连接超时','Connection timed out')); } }, 12000);
         peer.on('open', () => {
-          const conn = peer.connect(PREFIX + code, { reliable: true });
-          hostConn = conn;
-
-          conn.on('open', () => {
-            conn.send({ type: 'join', player: State.me });
-          });
-
+          const conn = peer.connect(PREFIX + code, { reliable: true }); hostConn = conn;
+          conn.on('open', () => conn.send({ type: 'join', player: State.me }));
           conn.on('data', (msg) => {
-            if (msg.type === 'join_rejected') {
-              clearTimeout(timeout);
-              settled = true;
-              destroy();
-              onFail && onFail(msg.reason || '无法加入房间');
-              return;
-            }
+            if (msg.type === 'join_rejected') { clearTimeout(timer); done = true; destroy(); onErr && onErr(msg.reason); return; }
             if (msg.type === 'room_state') {
-              if (!settled) {
-                clearTimeout(timeout);
-                settled = true;
-                setStatus('online');
-                onSuccess && onSuccess(msg.room);
-              }
-              const prevLog = State.room?.gameState?.logs?.[0]?.text;
+              if (!done) { clearTimeout(timer); done = true; setStatus('online'); onOk && onOk(msg.room); }
+              const prevLen = State.room?.gameState?.logs?.length || 0;
               State.room = msg.room;
-              const newLog = msg.room?.gameState?.logs?.[0]?.text;
-              if (newLog && newLog !== prevLog) {
-                if (newLog.includes('✅')) SoundFX.tileKnockCorrect();
-                else if (newLog.includes('❌')) SoundFX.tileWrongThud();
-                else if (newLog.includes('🏆')) SoundFX.victory();
+              if ((msg.room?.gameState?.logs?.length || 0) !== prevLen) {
+                const top = I18n.logText(msg.room.gameState.logs[0] || '');
+                if (top.includes('✅')) SoundFX.tileKnockCorrect();
+                else if (top.includes('❌')) SoundFX.tileWrongThud();
+                else if (top.includes('🏆')) SoundFX.victory();
                 else SoundFX.tileDraw();
               }
-              if (State.room.status === 'playing' || State.room.status === 'finished') {
-                State.view = 'game';
-              } else {
-                State.view = 'room';
-              }
+              State.view = (State.room.status === 'playing' || State.room.status === 'finished') ? 'game' : 'room';
               UI.render();
             }
           });
-
-          conn.on('close', () => {
-            if (role === 'guest') {
-              setStatus('error');
-              showToast('与房主的连接已断开');
-            }
-          });
+          conn.on('close', () => { if (role === 'guest') { setStatus('error'); showToast(t('与房主断开连接','Disconnected')); } });
         });
-
-        peer.on('error', () => {
-          if (!settled) {
-            clearTimeout(timeout);
-            settled = true;
-            setStatus('error');
-            onFail && onFail(`未找到房间 #${code}，请确认房号正确且房主在线`);
-          }
-        });
+        peer.on('error', () => { if (!done) { clearTimeout(timer); done = true; setStatus('error'); onErr && onErr(t(`未找到房间 #${code}`, `Room #${code} not found`)); } });
       }
-
-      function broadcastRoom(room) {
-        if (role !== 'host') return;
-        guestConns.forEach((conn) => {
-          if (conn.open) {
-            try { conn.send({ type: 'room_state', room }); } catch (_) {}
-          }
-        });
-      }
-
-      function sendAction(method, args = []) {
-        if (role === 'guest' && hostConn && hostConn.open) {
-          hostConn.send({ type: 'action', senderId: State.me.id, method, args });
-        } else {
-          showToast('连接未就绪，请稍候重试');
-        }
-      }
-
-      function sendProfileUpdate(player) {
-        if (role === 'guest' && hostConn && hostConn.open) {
-          hostConn.send({ type: 'profile_update', player });
-        }
-      }
-
-      return {
-        hostRoom,
-        joinRoom,
-        broadcastRoom,
-        sendAction,
-        sendProfileUpdate,
-        destroy,
-        isHost() { return role === 'host' || role === 'none'; },
-        getRole() { return role; },
-        getStatus() { return status; }
-      };
+      function broadcastRoom(room) { if (role !== 'host') return; guestConns.forEach(c => { if (c.open) { try { c.send({ type: 'room_state', room }); } catch (_) {} } }); }
+      function sendAction(method, args = []) { if (role === 'guest' && hostConn && hostConn.open) hostConn.send({ type: 'action', senderId: State.me.id, method, args }); else showToast(t('连接未就绪','Not connected')); }
+      function sendProfileUpdate(p) { if (role === 'guest' && hostConn && hostConn.open) hostConn.send({ type: 'profile_update', player: p }); }
+      return { hostRoom, joinRoom, broadcastRoom, sendAction, sendProfileUpdate, destroy, isHost: () => role === 'host' || role === 'none', getStatus: () => status };
     })();
 
-    // =========================================================================
-    // 2. DA VINCI CODE CORE ENGINE
-    // =========================================================================
     const DaVinciEngine = {
       createPools(includeJokers = true) {
-        const black = [];
-        const white = [];
+        const black = [], white = [];
         for (let n = 0; n <= 11; n++) {
           black.push({ id: `b_${n}`, color: 'black', value: n, isJoker: false, revealed: false, wrongGuesses: [] });
           white.push({ id: `w_${n}`, color: 'white', value: n, isJoker: false, revealed: false, wrongGuesses: [] });
@@ -536,579 +244,229 @@
         }
         return { black: this.shuffle(black), white: this.shuffle(white) };
       },
-
-      shuffle(arr) {
-        const a = [...arr];
-        for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-      },
-
-      compareNonJoker(a, b) {
-        if (a.value !== b.value) return a.value - b.value;
-        return a.color === 'black' ? -1 : 1;
-      },
-
+      shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+      compareNonJoker(a, b) { return a.value !== b.value ? a.value - b.value : (a.color === 'black' ? -1 : 1); },
       insertSortedTile(hand, tile) {
-        if (tile.isJoker) {
-          const idx = Math.floor(Math.random() * (hand.length + 1));
-          const copy = [...hand];
-          copy.splice(idx, 0, tile);
-          return copy;
-        }
-        const copy = [...hand];
-        let insertIdx = copy.length;
-        for (let i = 0; i < copy.length; i++) {
-          if (!copy[i].isJoker && this.compareNonJoker(tile, copy[i]) < 0) {
-            insertIdx = i;
-            break;
-          }
-        }
-        copy.splice(insertIdx, 0, tile);
-        return copy;
+        if (tile.isJoker) { const copy = [...hand]; copy.splice(Math.floor(Math.random() * (hand.length + 1)), 0, tile); return copy; }
+        const copy = [...hand]; let idx = copy.length;
+        for (let i = 0; i < copy.length; i++) if (!copy[i].isJoker && this.compareNonJoker(tile, copy[i]) < 0) { idx = i; break; }
+        copy.splice(idx, 0, tile); return copy;
       },
-
       sortInitialHand(tiles) {
-        const normals = tiles.filter(t => !t.isJoker).sort((a, b) => this.compareNonJoker(a, b));
-        const jokers = tiles.filter(t => t.isJoker);
-        const result = [...normals];
-        for (const j of jokers) {
-          const pos = Math.floor(Math.random() * (result.length + 1));
-          result.splice(pos, 0, j);
-        }
-        return result;
+        const normals = tiles.filter(x => !x.isJoker).sort((a, b) => this.compareNonJoker(a, b)), jokers = tiles.filter(x => x.isJoker);
+        const res = [...normals]; jokers.forEach(j => res.splice(Math.floor(Math.random() * (res.length + 1)), 0, j)); return res;
       },
-
-      orderKey(color, val) {
-        return val * 2 + (color === 'white' ? 1 : 0);
-      },
-
+      orderKey(color, val) { return val * 2 + (color === 'white' ? 1 : 0); },
       computeCandidates(gs, observerId, targetId, tileIndex) {
-        const targetHand = gs.hands[targetId];
-        const targetTile = targetHand[tileIndex];
+        const targetHand = gs.hands[targetId], targetTile = targetHand[tileIndex];
         if (!targetTile || targetTile.revealed) return [];
-
-        const knownIds = new Set();
-        (gs.hands[observerId] || []).forEach(t => knownIds.add(t.id));
-        Object.values(gs.hands).forEach(h => h.forEach(t => { if (t.revealed) knownIds.add(t.id); }));
-
-        let minKey = 0;
-        let maxKey = 23;
-        for (let i = tileIndex - 1; i >= 0; i--) {
-          const t = targetHand[i];
-          if (t.revealed && !t.isJoker) {
-            minKey = Math.max(minKey, this.orderKey(t.color, t.value) + 1);
-            break;
-          }
-        }
-        for (let i = tileIndex + 1; i < targetHand.length; i++) {
-          const t = targetHand[i];
-          if (t.revealed && !t.isJoker) {
-            maxKey = Math.min(maxKey, this.orderKey(t.color, t.value) - 1);
-            break;
-          }
-        }
-
-        const candidates = [];
+        const known = new Set();
+        (gs.hands[observerId] || []).forEach(x => known.add(x.id));
+        Object.values(gs.hands).forEach(h => h.forEach(x => { if (x.revealed) known.add(x.id); }));
+        let minK = 0, maxK = 23;
+        for (let i = tileIndex - 1; i >= 0; i--) { const x = targetHand[i]; if (x.revealed && !x.isJoker) { minK = Math.max(minK, this.orderKey(x.color, x.value) + 1); break; } }
+        for (let i = tileIndex + 1; i < targetHand.length; i++) { const x = targetHand[i]; if (x.revealed && !x.isJoker) { maxK = Math.min(maxK, this.orderKey(x.color, x.value) - 1); break; } }
+        const cands = [];
         for (let v = 0; v <= 11; v++) {
           const id = `${targetTile.color === 'black' ? 'b' : 'w'}_${v}`;
-          if (knownIds.has(id) || targetTile.wrongGuesses.includes(String(v))) continue;
+          if (known.has(id) || targetTile.wrongGuesses.includes(String(v))) continue;
           const k = this.orderKey(targetTile.color, v);
-          if (k >= minKey && k <= maxKey) candidates.push(String(v));
+          if (k >= minK && k <= maxK) cands.push(String(v));
         }
-
-        if (gs.includeJokers) {
-          const jId = `${targetTile.color === 'black' ? 'b' : 'w'}_joker`;
-          if (!knownIds.has(jId) && !targetTile.wrongGuesses.includes('-')) candidates.push('-');
+        if (gs.includeJokers) { const jId = `${targetTile.color === 'black' ? 'b' : 'w'}_joker`; if (!known.has(jId) && !targetTile.wrongGuesses.includes('-')) cands.push('-'); }
+        if (cands.length === 0) {
+          for (let v = 0; v <= 11; v++) { const id = `${targetTile.color === 'black' ? 'b' : 'w'}_${v}`; if (!known.has(id) && !targetTile.wrongGuesses.includes(String(v))) cands.push(String(v)); }
+          if (gs.includeJokers) { const jId = `${targetTile.color === 'black' ? 'b' : 'w'}_joker`; if (!known.has(jId) && !targetTile.wrongGuesses.includes('-')) cands.push('-'); }
         }
-
-        if (candidates.length === 0) {
-          for (let v = 0; v <= 11; v++) {
-            const id = `${targetTile.color === 'black' ? 'b' : 'w'}_${v}`;
-            if (!knownIds.has(id) && !targetTile.wrongGuesses.includes(String(v))) candidates.push(String(v));
-          }
-          if (gs.includeJokers) {
-            const jId = `${targetTile.color === 'black' ? 'b' : 'w'}_joker`;
-            if (!knownIds.has(jId) && !targetTile.wrongGuesses.includes('-')) candidates.push('-');
-          }
-        }
-        return candidates;
+        return cands;
       }
     };
 
-    // =========================================================================
-    // 3. APP STATE & ROOM CONTROLLER
-    // =========================================================================
-    const BOT_PROFILES = [
-      { name: '福尔摩斯 Bot', avatar: '🕵️' },
-      { name: '柯南 Bot', avatar: '🔎' },
-      { name: '达芬奇 Bot', avatar: '🎨' }
-    ];
+    const BOT_PROFILES = [{ name: 'Holmes Bot', avatar: '🕵️' }, { name: 'Conan Bot', avatar: '🔎' }, { name: 'DaVinci Bot', avatar: '🎨' }];
     const AVATARS = ['🕵️', '🦊', '🦉', '🐼', '🎭', '🧠'];
-
-    function loadOrCreateProfile() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('dv_profile_v1') || 'null');
-        if (saved && saved.id && saved.name) return saved;
-      } catch (_) {}
-      const profile = {
-        id: 'u_' + Math.random().toString(36).slice(2, 9),
-        name: '侦探' + Math.floor(10 + Math.random() * 89),
-        avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)]
-      };
-      try { localStorage.setItem('dv_profile_v1', JSON.stringify(profile)); } catch (_) {}
-      return profile;
+    function loadProfile() {
+      try { const p = JSON.parse(localStorage.getItem('party_hub_profile_v1') || localStorage.getItem('dv_profile_v1') || 'null'); if (p && p.id && p.name) return p; } catch (_) {}
+      const p = { id: 'u_' + Math.random().toString(36).slice(2, 9), name: 'Player' + Math.floor(10 + Math.random() * 89), avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)] };
+      try { localStorage.setItem('party_hub_profile_v1', JSON.stringify(p)); } catch (_) {}
+      return p;
     }
-
-    const urlRoomCode = new URLSearchParams(window.location.search).get('room') || '';
 
     const State = {
-      view: 'home',
-      me: loadOrCreateProfile(),
-      room: null,
-      aiTimer: null,
-      joining: false,
-      inviteCode: urlRoomCode.replace(/\D/g, '').slice(0, 6),
+      view: 'home', me: loadProfile(), room: null, aiTimer: null, joining: false,
+      inviteCode: (new URLSearchParams(location.search).get('room') || '').replace(/\D/g, '').slice(0, 6),
       lastWrongTileKey: null
     };
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('opacity-0'), 2600);
-    }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('opacity-0'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('opacity-0'), 2600); }
 
     const RoomCtrl = {
       createRoom({ maxPlayers = 4, includeJokers = true, quickStart = false } = {}) {
         const code = String(Math.floor(100000 + Math.random() * 900000));
-        const room = {
-          code,
-          maxPlayers,
-          includeJokers,
-          status: 'waiting',
-          hostId: State.me.id,
-          players: [
-            { id: State.me.id, name: State.me.name, avatar: State.me.avatar, isBot: false, eliminated: false }
-          ],
-          gameState: null,
-          updatedAt: Date.now()
-        };
-
-        if (quickStart) {
-          for (let i = 0; i < maxPlayers - 1; i++) {
-            room.players.push({
-              id: `bot_${i + 1}`,
-              name: BOT_PROFILES[i % BOT_PROFILES.length].name,
-              avatar: BOT_PROFILES[i % BOT_PROFILES.length].avatar,
-              isBot: true,
-              eliminated: false
-            });
-          }
-        }
-
-        State.room = room;
-        P2PNet.hostRoom(code);
-
-        if (quickStart) {
-          this.startGame();
-        } else {
-          State.view = 'room';
-          UI.render();
-        }
+        const room = { code, maxPlayers, includeJokers, status: 'waiting', hostId: State.me.id, players: [{ id: State.me.id, name: State.me.name, avatar: State.me.avatar, isBot: false, eliminated: false }], gameState: null };
+        if (quickStart) for (let i = 0; i < maxPlayers - 1; i++) room.players.push({ id: `bot_${i+1}`, name: BOT_PROFILES[i % BOT_PROFILES.length].name, avatar: BOT_PROFILES[i % BOT_PROFILES.length].avatar, isBot: true, eliminated: false });
+        State.room = room; P2PNet.hostRoom(code);
+        if (quickStart) this.startGame(); else { State.view = 'room'; UI.render(); }
       },
-
       joinRoom(code) {
         const clean = (code || '').replace(/\D/g, '').trim();
-        if (clean.length !== 6) return showToast('请输入 6 位数字房间号');
+        if (clean.length !== 6) return showToast(t('请输入 6 位数字房号','Enter a 6-digit code'));
         if (State.joining) return;
-
-        State.joining = true;
-        UI.render();
-        showToast(`正在连接房间 #${clean}...`);
-
-        P2PNet.joinRoom(
-          clean,
-          (room) => {
-            State.joining = false;
-            State.inviteCode = '';
-            State.room = room;
-            State.view = room.status === 'playing' || room.status === 'finished' ? 'game' : 'room';
-            showToast(`成功入座房间 #${clean}！`);
-            UI.render();
-          },
-          (errMsg) => {
-            State.joining = false;
-            showToast(errMsg);
-            UI.render();
-          }
+        State.joining = true; UI.render();
+        P2PNet.joinRoom(clean,
+          (room) => { State.joining = false; State.inviteCode = ''; State.room = room; State.view = room.status === 'waiting' ? 'room' : 'game'; showToast(t(`已入座 #${clean}`, `Joined #${clean}`)); UI.render(); },
+          (err) => { State.joining = false; showToast(err); UI.render(); }
         );
       },
-
       addBot() {
-        const r = State.room;
-        if (!r || !P2PNet.isHost()) return;
-        if (r.players.length >= r.maxPlayers) return showToast('房间已满员');
+        const r = State.room; if (!r || !P2PNet.isHost() || r.players.length >= r.maxPlayers) return;
         const idx = r.players.length - 1;
-        r.players.push({
-          id: 'bot_' + Math.random().toString(36).slice(2, 6),
-          name: BOT_PROFILES[idx % BOT_PROFILES.length].name,
-          avatar: BOT_PROFILES[idx % BOT_PROFILES.length].avatar,
-          isBot: true,
-          eliminated: false
-        });
-        this.sync();
-        UI.render();
+        r.players.push({ id: 'bot_' + Math.random().toString(36).slice(2, 6), name: BOT_PROFILES[idx % BOT_PROFILES.length].name, avatar: BOT_PROFILES[idx % BOT_PROFILES.length].avatar, isBot: true, eliminated: false });
+        this.sync(); UI.render();
       },
-
-      removePlayer(pid) {
-        if (!State.room || !P2PNet.isHost() || pid === State.room.hostId) return;
-        State.room.players = State.room.players.filter(p => p.id !== pid);
-        this.sync();
-        UI.render();
-      },
-
-      toggleJokers() {
-        if (!State.room || !P2PNet.isHost()) return;
-        State.room.includeJokers = !State.room.includeJokers;
-        this.sync();
-        UI.render();
-      },
-
-      setMaxPlayers(n) {
-        if (!State.room || !P2PNet.isHost()) return;
-        State.room.maxPlayers = n;
-        if (State.room.players.length > n) State.room.players = State.room.players.slice(0, n);
-        this.sync();
-        UI.render();
-      },
-
+      removePlayer(pid) { if (!State.room || !P2PNet.isHost() || pid === State.room.hostId) return; State.room.players = State.room.players.filter(p => p.id !== pid); this.sync(); UI.render(); },
+      toggleJokers() { if (!State.room || !P2PNet.isHost()) return; State.room.includeJokers = !State.room.includeJokers; this.sync(); UI.render(); },
+      setMaxPlayers(n) { if (!State.room || !P2PNet.isHost()) return; State.room.maxPlayers = n; if (State.room.players.length > n) State.room.players = State.room.players.slice(0, n); this.sync(); UI.render(); },
       startGame() {
-        const r = State.room;
-        if (!r || !P2PNet.isHost()) return showToast('只有桌主可以开始发牌');
-        if (r.players.length < 2) return showToast('至少需要 2 名玩家（可邀好友或加 AI）');
-        clearTimeout(State.aiTimer);
-        State.lastWrongTileKey = null;
-
-        r.status = 'playing';
-        r.players.forEach(p => { p.eliminated = false; });
-
-        const pools = DaVinciEngine.createPools(r.includeJokers);
-        const initCount = r.players.length === 4 ? 3 : 4;
-        const hands = {};
-
+        const r = State.room; if (!r || !P2PNet.isHost()) return;
+        if (r.players.length < 2) return showToast(t('至少需要 2 名玩家','Need at least 2 players'));
+        clearTimeout(State.aiTimer); State.lastWrongTileKey = null;
+        r.status = 'playing'; r.players.forEach(p => { p.eliminated = false; });
+        const pools = DaVinciEngine.createPools(r.includeJokers), initCount = r.players.length === 4 ? 3 : 4, hands = {};
         for (const p of r.players) {
           const dealt = [];
-          for (let i = 0; i < initCount; i++) {
-            const pickBlack = (i % 2 === 0 && pools.black.length > 0) || pools.white.length === 0;
-            dealt.push(pickBlack ? pools.black.pop() : pools.white.pop());
-          }
+          for (let i = 0; i < initCount; i++) dealt.push(((i % 2 === 0 && pools.black.length > 0) || pools.white.length === 0) ? pools.black.pop() : pools.white.pop());
           hands[p.id] = DaVinciEngine.sortInitialHand(dealt);
         }
-
         r.gameState = {
-          pools,
-          hands,
-          includeJokers: r.includeJokers,
-          turnIndex: 0,
-          phase: 'draw',
-          drawnTileId: null,
-          pendingJokerTile: null,
-          streak: 0,
-          winner: null,
-          logs: [{ text: `开局发牌完成，每人已立起 ${initCount} 枚初始密码牌`, tone: 'info' }]
+          pools, hands, includeJokers: r.includeJokers, turnIndex: 0, phase: 'draw', drawnTileId: null, pendingJokerTile: null, streak: 0, winner: null,
+          logs: [{ zh: `开局发牌完成，每人已立起 ${initCount} 枚初始密码牌`, en: `Game started! Each player dealt ${initCount} initial tiles.` }]
         };
-
-        SoundFX.tileDraw();
-        State.view = 'game';
-        this.sync();
-        UI.render();
-        this.scheduleAiIfNeeded();
+        SoundFX.tileDraw(); State.view = 'game'; this.sync(); UI.render(); this.scheduleAiIfNeeded();
       },
-
-      returnToRoom() {
-        clearTimeout(State.aiTimer);
-        if (P2PNet.isHost() && State.room) {
-          State.room.status = 'waiting';
-          State.room.gameState = null;
-          this.sync();
-        }
-        State.view = 'room';
-        UI.render();
-      },
-
-      leaveRoom() {
-        clearTimeout(State.aiTimer);
-        P2PNet.destroy();
-        State.room = null;
-        State.view = 'home';
-        UI.render();
-      },
-
-      sync() {
-        if (!State.room) return;
-        State.room.updatedAt = Date.now();
-        P2PNet.broadcastRoom(State.room);
-      },
-
+      returnToRoom() { clearTimeout(State.aiTimer); if (P2PNet.isHost() && State.room) { State.room.status = 'waiting'; State.room.gameState = null; this.sync(); } State.view = 'room'; UI.render(); },
+      leaveRoom() { clearTimeout(State.aiTimer); P2PNet.destroy(); State.room = null; State.view = 'home'; UI.render(); },
+      sync() { if (State.room) P2PNet.broadcastRoom(State.room); },
       scheduleAiIfNeeded() {
-        clearTimeout(State.aiTimer);
-        if (!P2PNet.isHost()) return;
-        const r = State.room;
-        if (!r || r.status !== 'playing' || !r.gameState) return;
-        const gs = r.gameState;
-        if (gs.phase === 'gameover') return;
+        clearTimeout(State.aiTimer); if (!P2PNet.isHost()) return;
+        const r = State.room, gs = r?.gameState; if (!gs || gs.phase === 'gameover') return;
         const cur = r.players[gs.turnIndex];
-        if (cur && cur.isBot) {
-          State.aiTimer = setTimeout(() => {
-            if (!State.room || State.room.status !== 'playing') return;
-            GameCtrl.runAiStep();
-          }, 920);
-        }
+        if (cur?.isBot) State.aiTimer = setTimeout(() => GameCtrl.runAiStep(), 920);
       }
     };
 
-    // =========================================================================
-    // 4. GAMEPLAY CONTROLLER (Host-Authoritative, Works for Local & P2P Guests)
-    // =========================================================================
     const GameCtrl = {
-      addLog(gs, text, tone = 'info') {
-        gs.logs.unshift({ text, tone });
-        if (gs.logs.length > 24) gs.logs.pop();
-      },
-
-      currentPlayer() {
-        const r = State.room;
-        return r?.players[r.gameState.turnIndex];
-      },
-
+      addLog(gs, zh, en) { gs.logs.unshift({ zh, en }); if (gs.logs.length > 24) gs.logs.pop(); },
+      currentPlayer() { const r = State.room; return r?.players[r.gameState.turnIndex]; },
       handleRemoteAction(senderId, method, args) {
         const cur = this.currentPlayer();
         if (!cur || cur.id !== senderId) return;
-        if (typeof this[method] === 'function') {
-          this[method](...args, true);
-        }
+        if (typeof this[method] === 'function') this[method](...args, true);
       },
-
-      drawFromPool(color, fromHostExec = false) {
-        if (!P2PNet.isHost() && !fromHostExec) {
-          P2PNet.sendAction('drawFromPool', [color]);
-          return;
-        }
-        const r = State.room;
-        const gs = r.gameState;
-        const cur = this.currentPlayer();
+      drawFromPool(color, fromHost = false) {
+        if (!P2PNet.isHost() && !fromHost) return P2PNet.sendAction('drawFromPool', [color]);
+        const r = State.room, gs = r.gameState, cur = this.currentPlayer();
         if (gs.phase !== 'draw') return;
-
         const pool = gs.pools[color];
-        if (pool.length === 0) return showToast(`${color === 'black' ? '黑' : '白'}牌堆已空`);
-
-        const tile = pool.pop();
-        gs.drawnTileId = tile.id;
-        SoundFX.tileDraw();
-        const colorName = color === 'black' ? '黑牌' : '白牌';
-
+        if (pool.length === 0) return showToast(t(`${color === 'black' ? '黑' : '白'}牌堆已空`, `${color} pile is empty`));
+        const tile = pool.pop(); gs.drawnTileId = tile.id; SoundFX.tileDraw();
         if (tile.isJoker && !cur.isBot) {
-          gs.pendingJokerTile = tile;
-          gs.phase = 'place_joker';
-          this.addLog(gs, `${cur.name} 摸起一枚${colorName}万能牌「-」`, 'info');
-          RoomCtrl.sync();
-          UI.render();
-          return;
+          gs.pendingJokerTile = tile; gs.phase = 'place_joker';
+          this.addLog(gs, `${cur.name} 摸起一枚${color==='black'?'黑':'白'}牌万能牌「-」`, `${cur.name} drew a ${color} Joker (-) tile`);
+          RoomCtrl.sync(); UI.render(); return;
         }
-
         gs.hands[cur.id] = DaVinciEngine.insertSortedTile(gs.hands[cur.id], tile);
         gs.phase = 'guess';
-        this.addLog(gs, `${cur.name} 从桌面摸起一枚${colorName}`, 'info');
-        RoomCtrl.sync();
-        UI.render();
-        RoomCtrl.scheduleAiIfNeeded();
+        this.addLog(gs, `${cur.name} 摸起一枚${color==='black'?'黑牌':'白牌'}`, `${cur.name} drew a ${color} tile`);
+        RoomCtrl.sync(); UI.render(); RoomCtrl.scheduleAiIfNeeded();
       },
-
-      placePendingJoker(slotIndex, fromHostExec = false) {
-        if (!P2PNet.isHost() && !fromHostExec) {
-          P2PNet.sendAction('placePendingJoker', [slotIndex]);
-          return;
-        }
-        const r = State.room;
-        const gs = r.gameState;
-        const cur = this.currentPlayer();
+      placePendingJoker(slotIndex, fromHost = false) {
+        if (!P2PNet.isHost() && !fromHost) return P2PNet.sendAction('placePendingJoker', [slotIndex]);
+        const r = State.room, gs = r.gameState, cur = this.currentPlayer();
         if (gs.phase !== 'place_joker' || !gs.pendingJokerTile) return;
-
-        const hand = [...gs.hands[cur.id]];
-        hand.splice(slotIndex, 0, gs.pendingJokerTile);
-        gs.hands[cur.id] = hand;
-        gs.pendingJokerTile = null;
-        gs.phase = 'guess';
-        SoundFX.tileDraw();
-        RoomCtrl.sync();
-        UI.render();
+        const hand = [...gs.hands[cur.id]]; hand.splice(slotIndex, 0, gs.pendingJokerTile);
+        gs.hands[cur.id] = hand; gs.pendingJokerTile = null; gs.phase = 'guess'; SoundFX.tileDraw();
+        RoomCtrl.sync(); UI.render();
       },
-
-      submitGuess(targetPlayerId, tileIndex, guessedValStr, fromHostExec = false) {
-        if (!P2PNet.isHost() && !fromHostExec) {
-          P2PNet.sendAction('submitGuess', [targetPlayerId, tileIndex, guessedValStr]);
-          return;
-        }
-        const r = State.room;
-        const gs = r.gameState;
-        const cur = this.currentPlayer();
+      submitGuess(targetPlayerId, tileIndex, guessedValStr, fromHost = false) {
+        if (!P2PNet.isHost() && !fromHost) return P2PNet.sendAction('submitGuess', [targetPlayerId, tileIndex, guessedValStr]);
+        const r = State.room, gs = r.gameState, cur = this.currentPlayer();
         if (gs.phase !== 'guess' && gs.phase !== 'after_correct') return;
+        const target = r.players.find(p => p.id === targetPlayerId), tile = gs.hands[targetPlayerId]?.[tileIndex];
+        if (!target || !tile || tile.revealed) return;
+        const actual = String(tile.value), cZh = tile.color === 'black' ? '黑' : '白', cEn = tile.color === 'black' ? 'Black' : 'White';
 
-        const targetPlayer = r.players.find(p => p.id === targetPlayerId);
-        const targetTile = gs.hands[targetPlayerId]?.[tileIndex];
-        if (!targetPlayer || !targetTile || targetTile.revealed) return;
-
-        const actualStr = String(targetTile.value);
-        const colorName = targetTile.color === 'black' ? '黑' : '白';
-        const posLabel = `第${tileIndex + 1}张(${colorName})`;
-
-        if (actualStr === guessedValStr) {
-          targetTile.revealed = true;
-          gs.streak += 1;
-          State.lastWrongTileKey = null;
-          SoundFX.tileKnockCorrect();
-          this.addLog(gs, `✅ ${cur.name} 破译了 ${targetPlayer.name} 的${posLabel}：正是「${actualStr}」！`, 'success');
-          showToast(`破译成功！${targetPlayer.name} 的${posLabel}倒牌亮出「${actualStr}」`);
-
-          if (gs.hands[targetPlayerId].every(t => t.revealed)) {
-            targetPlayer.eliminated = true;
-            this.addLog(gs, `💥 ${targetPlayer.name} 密码全数倒牌，淘汰出局！`, 'warn');
+        if (actual === guessedValStr) {
+          tile.revealed = true; gs.streak += 1; State.lastWrongTileKey = null; SoundFX.tileKnockCorrect();
+          this.addLog(gs, `✅ ${cur.name} 破译了 ${target.name} 第${tileIndex+1}枚(${cZh})：正是「${actual}」！`, `✅ ${cur.name} cracked ${target.name}'s #${tileIndex+1} (${cEn}): it's "${actual}"!`);
+          showToast(t(`破译成功！是「${actual}」`, `Correct! It's "${actual}"!`));
+          if (gs.hands[targetPlayerId].every(x => x.revealed)) {
+            target.eliminated = true;
+            this.addLog(gs, `💥 ${target.name} 密码全数倒牌，淘汰出局！`, `💥 ${target.name} has all tiles revealed — eliminated!`);
           }
-
           const alive = r.players.filter(p => !p.eliminated);
           if (alive.length === 1) {
-            gs.winner = alive[0];
-            gs.phase = 'gameover';
-            r.status = 'finished';
-            SoundFX.victory();
-            this.addLog(gs, `🏆 ${alive[0].name} 成为最终赢家！`, 'win');
-            RoomCtrl.sync();
-            UI.render();
-            return;
+            gs.winner = alive[0]; gs.phase = 'gameover'; r.status = 'finished'; SoundFX.victory();
+            this.addLog(gs, `🏆 ${alive[0].name} 成为最终赢家！`, `🏆 ${alive[0].name} wins the game!`);
+            RoomCtrl.sync(); UI.render(); return;
           }
-
-          gs.phase = 'after_correct';
-          RoomCtrl.sync();
-          UI.render();
-          RoomCtrl.scheduleAiIfNeeded();
+          gs.phase = 'after_correct'; RoomCtrl.sync(); UI.render(); RoomCtrl.scheduleAiIfNeeded();
         } else {
-          if (!targetTile.wrongGuesses.includes(guessedValStr)) {
-            targetTile.wrongGuesses.push(guessedValStr);
-          }
-          State.lastWrongTileKey = `${targetPlayerId}_${tileIndex}`;
-          SoundFX.tileWrongThud();
-          this.addLog(gs, `❌ ${cur.name} 猜 ${targetPlayer.name} 的${posLabel} 为「${guessedValStr}」，未能命中`, 'error');
-          showToast(`猜错了！${targetPlayer.name} 的${posLabel}不是「${guessedValStr}」`);
-
-          const myHand = gs.hands[cur.id];
-          const drawnTile = gs.drawnTileId ? myHand.find(t => t.id === gs.drawnTileId && !t.revealed) : null;
-          if (drawnTile) {
-            drawnTile.revealed = true;
-            this.addLog(gs, `🔓 ${cur.name} 倒牌公开本回合新牌：${drawnTile.color === 'black' ? '黑' : '白'} ${drawnTile.value}`, 'warn');
+          if (!tile.wrongGuesses.includes(guessedValStr)) tile.wrongGuesses.push(guessedValStr);
+          State.lastWrongTileKey = `${targetPlayerId}_${tileIndex}`; SoundFX.tileWrongThud();
+          this.addLog(gs, `❌ ${cur.name} 猜 ${target.name} 第${tileIndex+1}枚(${cZh}) 为「${guessedValStr}」，猜错了`, `❌ ${cur.name} guessed "${guessedValStr}" for ${target.name}'s #${tileIndex+1} (${cEn}) — wrong!`);
+          showToast(t(`猜错了！不是「${guessedValStr}」`, `Wrong! Not "${guessedValStr}"`));
+          const myHand = gs.hands[cur.id], drawn = gs.drawnTileId ? myHand.find(x => x.id === gs.drawnTileId && !x.revealed) : null;
+          if (drawn) {
+            drawn.revealed = true;
+            this.addLog(gs, `🔓 ${cur.name} 倒牌公开新摸的牌：${drawn.color==='black'?'黑':'白'} ${drawn.value}`, `🔓 ${cur.name} revealed drawn tile: ${drawn.color} ${drawn.value}`);
             this.checkSelfEliminationAndAdvance(r, cur);
           } else {
-            const hiddenTiles = myHand.filter(t => !t.revealed);
-            if (hiddenTiles.length <= 1 || cur.isBot) {
-              if (hiddenTiles[0]) {
-                hiddenTiles[0].revealed = true;
-                this.addLog(gs, `🔓 ${cur.name} 倒牌公开：${hiddenTiles[0].color === 'black' ? '黑' : '白'} ${hiddenTiles[0].value}`, 'warn');
-              }
+            const hidden = myHand.filter(x => !x.revealed);
+            if (hidden.length <= 1 || cur.isBot) {
+              if (hidden[0]) { hidden[0].revealed = true; this.addLog(gs, `🔓 ${cur.name} 倒牌公开：${hidden[0].color==='black'?'黑':'白'} ${hidden[0].value}`, `🔓 ${cur.name} revealed: ${hidden[0].color} ${hidden[0].value}`); }
               this.checkSelfEliminationAndAdvance(r, cur);
-            } else {
-              gs.phase = 'must_reveal_own';
-              RoomCtrl.sync();
-              UI.render();
-            }
+            } else { gs.phase = 'must_reveal_own'; RoomCtrl.sync(); UI.render(); }
           }
         }
       },
-
-      revealOwnTilePenalty(tileIndex, fromHostExec = false) {
-        if (!P2PNet.isHost() && !fromHostExec) {
-          P2PNet.sendAction('revealOwnTilePenalty', [tileIndex]);
-          return;
-        }
-        const r = State.room;
-        const gs = r.gameState;
-        const cur = this.currentPlayer();
+      revealOwnTilePenalty(tileIndex, fromHost = false) {
+        if (!P2PNet.isHost() && !fromHost) return P2PNet.sendAction('revealOwnTilePenalty', [tileIndex]);
+        const r = State.room, gs = r.gameState, cur = this.currentPlayer();
         if (gs.phase !== 'must_reveal_own') return;
-        const tile = gs.hands[cur.id][tileIndex];
-        if (!tile || tile.revealed) return;
-        tile.revealed = true;
-        SoundFX.tileWrongThud();
-        this.addLog(gs, `🔓 ${cur.name} 倒牌公开：${tile.color === 'black' ? '黑' : '白'} ${tile.value}`, 'warn');
+        const tile = gs.hands[cur.id][tileIndex]; if (!tile || tile.revealed) return;
+        tile.revealed = true; SoundFX.tileWrongThud();
+        this.addLog(gs, `🔓 ${cur.name} 倒牌公开：${tile.color==='black'?'黑':'白'} ${tile.value}`, `🔓 ${cur.name} revealed: ${tile.color} ${tile.value}`);
         this.checkSelfEliminationAndAdvance(r, cur);
       },
-
       checkSelfEliminationAndAdvance(room, curPlayer) {
         const gs = room.gameState;
-        if (gs.hands[curPlayer.id].every(t => t.revealed)) {
+        if (gs.hands[curPlayer.id].every(x => x.revealed)) {
           curPlayer.eliminated = true;
-          this.addLog(gs, `💥 ${curPlayer.name} 密码全数暴露，淘汰出局！`, 'warn');
+          this.addLog(gs, `💥 ${curPlayer.name} 密码全数暴露，淘汰出局！`, `💥 ${curPlayer.name} is eliminated!`);
         }
         const alive = room.players.filter(p => !p.eliminated);
         if (alive.length === 1) {
-          gs.winner = alive[0];
-          gs.phase = 'gameover';
-          room.status = 'finished';
-          SoundFX.victory();
-          this.addLog(gs, `🏆 ${alive[0].name} 成为最终赢家！`, 'win');
-          RoomCtrl.sync();
-          UI.render();
-          return;
+          gs.winner = alive[0]; gs.phase = 'gameover'; room.status = 'finished'; SoundFX.victory();
+          this.addLog(gs, `🏆 ${alive[0].name} 成为最终赢家！`, `🏆 ${alive[0].name} wins!`);
+          RoomCtrl.sync(); UI.render(); return;
         }
         this.endTurn(true);
       },
-
-      endTurn(fromHostExec = false) {
-        if (!P2PNet.isHost() && !fromHostExec) {
-          P2PNet.sendAction('endTurn', []);
-          return;
-        }
-        const r = State.room;
-        const gs = r.gameState;
-        const n = r.players.length;
-        let next = gs.turnIndex;
-        for (let i = 1; i <= n; i++) {
-          const idx = (gs.turnIndex + i) % n;
-          if (!r.players[idx].eliminated) { next = idx; break; }
-        }
-        gs.turnIndex = next;
-        gs.drawnTileId = null;
-        gs.pendingJokerTile = null;
-        gs.streak = 0;
-        const totalLeft = gs.pools.black.length + gs.pools.white.length;
-        gs.phase = totalLeft > 0 ? 'draw' : 'guess';
-        RoomCtrl.sync();
-        UI.render();
-        RoomCtrl.scheduleAiIfNeeded();
+      endTurn(fromHost = false) {
+        if (!P2PNet.isHost() && !fromHost) return P2PNet.sendAction('endTurn', []);
+        const r = State.room, gs = r.gameState, n = r.players.length;
+        for (let i = 1; i <= n; i++) { const idx = (gs.turnIndex + i) % n; if (!r.players[idx].eliminated) { gs.turnIndex = idx; break; } }
+        gs.drawnTileId = null; gs.pendingJokerTile = null; gs.streak = 0;
+        gs.phase = (gs.pools.black.length + gs.pools.white.length) > 0 ? 'draw' : 'guess';
+        RoomCtrl.sync(); UI.render(); RoomCtrl.scheduleAiIfNeeded();
       },
-
       runAiStep() {
-        const r = State.room;
-        const gs = r.gameState;
-        const bot = this.currentPlayer();
+        const r = State.room, gs = r.gameState, bot = this.currentPlayer();
         if (!bot || !bot.isBot) return;
-
         if (gs.phase === 'draw') {
-          const bLen = gs.pools.black.length;
-          const wLen = gs.pools.white.length;
-          if (bLen === 0 && wLen === 0) {
-            gs.phase = 'guess';
-            RoomCtrl.sync();
-            UI.render();
-            RoomCtrl.scheduleAiIfNeeded();
-            return;
-          }
-          const pickColor = bLen === 0 ? 'white' : wLen === 0 ? 'black' : (Math.random() < 0.5 ? 'black' : 'white');
-          this.drawFromPool(pickColor, true);
-          return;
+          const b = gs.pools.black.length, w = gs.pools.white.length;
+          if (b === 0 && w === 0) { gs.phase = 'guess'; RoomCtrl.sync(); UI.render(); RoomCtrl.scheduleAiIfNeeded(); return; }
+          return this.drawFromPool(b === 0 ? 'white' : w === 0 ? 'black' : (Math.random() < 0.5 ? 'black' : 'white'), true);
         }
-
         if (gs.phase === 'guess' || gs.phase === 'after_correct') {
           let best = null;
           for (const opp of r.players) {
@@ -1119,119 +477,70 @@
               if (!best || cands.length < best.cands.length) best = { oppId: opp.id, idx, cands };
             });
           }
-
-          if (!best) { this.endTurn(true); return; }
+          if (!best) return this.endTurn(true);
           if (gs.phase === 'after_correct' && best.cands.length > 2) {
-            this.addLog(gs, `✋ ${bot.name} 见好就收，结束回合`, 'info');
-            this.endTurn(true);
-            return;
+            this.addLog(gs, `✋ ${bot.name} 见好就收，结束回合`, `✋ ${bot.name} stopped safely and ended turn`);
+            return this.endTurn(true);
           }
-          const guessVal = best.cands[Math.floor(Math.random() * best.cands.length)];
-          this.submitGuess(best.oppId, best.idx, guessVal, true);
+          this.submitGuess(best.oppId, best.idx, best.cands[Math.floor(Math.random() * best.cands.length)], true);
         }
       }
     };
 
-    // =========================================================================
-    // 5. UI RENDERER
-    // =========================================================================
     const UI = {
       render() {
+        document.title = t('达芬奇密码 · 在线桌游', 'Da Vinci Code · Online Board Game');
+        document.getElementById('btn-lang').textContent = I18n.isEn() ? '中文' : 'EN';
+        document.getElementById('btn-rules').textContent = t('规则', 'Rules');
         document.getElementById('nav-player-name').textContent = State.me.name;
-        const backBtn = document.getElementById('btn-back');
-        const titleEl = document.getElementById('nav-title');
-        const main = document.getElementById('main-content');
-
-        if (State.view === 'home') {
-          backBtn.classList.add('hidden');
-          titleEl.textContent = '达芬奇密码 · 在线联机版';
-          main.innerHTML = this.renderHome();
-        } else if (State.view === 'room') {
-          backBtn.classList.remove('hidden');
-          titleEl.textContent = `牌桌房间 #${State.room.code}`;
-          main.innerHTML = this.renderRoom();
-        } else if (State.view === 'game') {
-          backBtn.classList.remove('hidden');
-          titleEl.textContent = `达芬奇密码 · #${State.room.code}`;
-          main.innerHTML = this.renderGameTable();
-        }
+        const titleEl = document.getElementById('nav-title'), main = document.getElementById('main-content');
+        if (State.view === 'home') { titleEl.textContent = t('达芬奇密码', 'Da Vinci Code'); main.innerHTML = this.renderHome(); }
+        else if (State.view === 'room') { titleEl.textContent = `${t('牌桌房间','Room')} #${State.room.code}`; main.innerHTML = this.renderRoom(); }
+        else { titleEl.textContent = `${t('达芬奇密码','Da Vinci Code')} · #${State.room.code}`; main.innerHTML = this.renderGameTable(); }
       },
-
       handleBack() {
-        if (State.view === 'game') {
-          if (P2PNet.isHost()) RoomCtrl.returnToRoom();
-          else RoomCtrl.leaveRoom();
-        } else if (State.view === 'room') {
-          RoomCtrl.leaveRoom();
-        }
+        if (State.view === 'home') window.location.href = `https://yudong-liu.github.io/party-boardgames/?lang=${I18n.get()}`;
+        else if (State.view === 'game') { if (P2PNet.isHost()) RoomCtrl.returnToRoom(); else RoomCtrl.leaveRoom(); }
+        else RoomCtrl.leaveRoom();
       },
-
       tileBackEmblem(isBlack) {
-        const stroke = isBlack ? 'rgba(230, 200, 125, 0.32)' : 'rgba(120, 108, 90, 0.3)';
-        return `
-          <svg width="22" height="28" viewBox="0 0 24 30" fill="none" stroke="${stroke}" stroke-width="1.4">
-            <rect x="3" y="3" width="18" height="24" rx="2" />
-            <path d="M12 7 L17 15 L12 23 L7 15 Z" />
-            <circle cx="12" cy="15" r="2.2" />
-          </svg>
-        `;
+        const stroke = isBlack ? 'rgba(230,200,125,0.32)' : 'rgba(120,108,90,0.3)';
+        return `<svg width="22" height="28" viewBox="0 0 24 30" fill="none" stroke="${stroke}" stroke-width="1.4"><rect x="3" y="3" width="18" height="24" rx="2"/><path d="M12 7 L17 15 L12 23 L7 15 Z"/><circle cx="12" cy="15" r="2.2"/></svg>`;
       },
-
       renderTileVisual(tile, { hidden = false, isNew = false, clickable = false, onClick = '', size = 'md', shake = false } = {}) {
-        const isBlack = tile.color === 'black';
-        const colorCls = isBlack ? 'dv-tile-black' : 'dv-tile-white';
-        const revCls = tile.revealed ? 'dv-tile-revealed' : '';
-        const clickCls = clickable ? 'dv-tile-clickable' : '';
-        const newRing = isNew && !tile.revealed ? 'ring-2 ring-amber-400/90' : '';
-        const shakeCls = shake ? 'shake-wrong' : '';
-        const sizeCls = size === 'sm' ? 'w-10 h-[58px] text-[19px]' : 'w-11 h-[66px] text-[22px]';
-        const faceContent = hidden
-          ? this.tileBackEmblem(isBlack)
-          : `<span class="leading-none tracking-tight ${tile.isJoker ? 'text-2xl' : ''}">${tile.value}</span>`;
-
+        const isBlack = tile.color === 'black', sizeCls = size === 'sm' ? 'w-10 h-[58px] text-[19px]' : 'w-11 h-[66px] text-[22px]';
+        const face = hidden ? this.tileBackEmblem(isBlack) : `<span class="leading-none tracking-tight ${tile.isJoker ? 'text-2xl' : ''}">${tile.value}</span>`;
         return `
           <div class="tile-perspective flex flex-col items-center gap-1 shrink-0 ${isNew ? 'tile-drop' : ''}">
-            <button ${onClick ? `onclick="${onClick}"` : ''} ${!clickable ? 'disabled' : ''} class="dv-tile ${sizeCls} rounded-[7px] flex items-center justify-center font-bold ${colorCls} ${revCls} ${clickCls} ${newRing} ${shakeCls}">
-              ${faceContent}
-              ${tile.revealed ? `<span class="absolute -top-1.5 -right-1.5 px-1 py-0.2 rounded text-[10px] font-sans font-bold bg-emerald-600 text-white shadow border border-emerald-300/50">明</span>` : ''}
-              ${isNew && !tile.revealed ? `<span class="absolute -top-1.5 -left-1.5 px-1 py-0.2 rounded text-[10px] font-sans font-bold bg-amber-400 text-neutral-950 shadow">新</span>` : ''}
+            <button ${onClick ? `onclick="${onClick}"` : ''} ${!clickable ? 'disabled' : ''} class="dv-tile ${sizeCls} rounded-[7px] flex items-center justify-center font-bold ${isBlack?'dv-tile-black':'dv-tile-white'} ${tile.revealed?'dv-tile-revealed':''} ${clickable?'dv-tile-clickable':''} ${isNew && !tile.revealed ? 'ring-2 ring-amber-400/90' : ''} ${shake?'shake-wrong':''}">
+              ${face}
+              ${tile.revealed ? `<span class="absolute -top-1.5 -right-1.5 px-1 rounded text-[10px] font-sans font-bold bg-emerald-600 text-white shadow">${t('明','UP')}</span>` : ''}
+              ${isNew && !tile.revealed ? `<span class="absolute -top-1.5 -left-1.5 px-1 rounded text-[10px] font-sans font-bold bg-amber-400 text-neutral-950 shadow">${t('新','NEW')}</span>` : ''}
             </button>
             ${hidden && tile.wrongGuesses.length > 0
-              ? `<span class="text-[10px] font-mono text-amber-200 bg-black/55 border border-amber-400/30 px-1 rounded max-w-[44px] truncate" title="已排除: ${tile.wrongGuesses.join(',')}">≠${tile.wrongGuesses.slice(-2).join(',')}</span>`
-              : `<span class="text-[10px] font-sans ${tile.revealed ? 'text-emerald-300/80' : 'text-amber-100/45'}">${tile.revealed ? '已倒牌' : (hidden ? '立牌' : '暗立')}</span>`
-            }
+              ? `<span class="text-[10px] font-mono text-amber-200 bg-black/55 border border-amber-400/30 px-1 rounded max-w-[44px] truncate">≠${tile.wrongGuesses.slice(-2).join(',')}</span>`
+              : `<span class="text-[10px] font-sans ${tile.revealed ? 'text-emerald-300/80' : 'text-amber-100/45'}">${tile.revealed ? t('已倒牌','Open') : (hidden ? t('立牌','Set') : t('暗立','Hidden'))}</span>`}
           </div>
         `;
       },
-
-      // --- HOME VIEW ---
       renderHome() {
-        const inviteBanner = State.inviteCode ? `
+        const inv = State.inviteCode ? `
           <div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)] p-4 space-y-3 shadow-md">
             <div class="flex items-center justify-between">
-              <div>
-                <div class="text-xs font-semibold text-[var(--primary)]">收到好友牌桌邀请</div>
-                <div class="text-base font-bold mt-0.5">房间号 <span class="font-mono tracking-wider">#${State.inviteCode}</span></div>
-              </div>
+              <div><div class="text-xs font-semibold text-[var(--primary)]">${t('收到好友牌桌邀请','Room Invite')}</div><div class="text-base font-bold mt-0.5 font-mono">#${State.inviteCode}</div></div>
               <button onclick="UI.openProfileModal()" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] cursor-pointer">${State.me.avatar} ${State.me.name} ✎</button>
             </div>
-            <button onclick="RoomCtrl.joinRoom('${State.inviteCode}')" ${State.joining ? 'disabled' : ''} class="w-full h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer disabled:opacity-60">
-              ${State.joining ? '正在连接房主牌桌...' : '立即入座加入牌局'}
-            </button>
-          </div>
-        ` : '';
-
+            <button onclick="RoomCtrl.joinRoom('${State.inviteCode}')" ${State.joining ? 'disabled' : ''} class="w-full h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">${State.joining ? t('正在连接...','Connecting...') : t('立即入座加入牌局','Join Table')}</button>
+          </div>` : '';
         return `
           <div class="p-4 space-y-4">
-            ${inviteBanner}
-
-            <!-- Tabletop Box Cover Hero -->
+            ${inv}
             <div class="wood-frame rounded-2xl p-2 shadow-lg">
               <div class="felt-surface rounded-xl p-5 text-[#f6efe0] space-y-4">
                 <div class="flex items-center justify-between gap-3">
                   <div>
-                    <span class="brass-pill inline-block px-2 py-0.5 rounded-full text-[11px] font-medium tracking-wider">免登录 · 好友跨设备联机</span>
-                    <h2 class="text-xl font-bold tracking-wide mt-1.5" style="font-family: Georgia, serif;">达芬奇密码</h2>
+                    <span class="brass-pill inline-block px-2 py-0.5 rounded-full text-[11px] font-medium">${t('免登录 · 好友跨设备联机','2–4P · Cross-Device P2P')}</span>
+                    <h2 class="text-xl font-bold tracking-wide mt-1.5" style="font-family: Georgia, serif;">${t('达芬奇密码','Da Vinci Code')}</h2>
                   </div>
                   <div class="flex items-end gap-1.5">
                     <div class="w-8 h-12 rounded-md dv-tile dv-tile-black flex items-center justify-center font-bold text-base">2</div>
@@ -1239,187 +548,93 @@
                     <div class="w-8 h-12 rounded-md dv-tile dv-tile-black flex items-center justify-center">${this.tileBackEmblem(true)}</div>
                   </div>
                 </div>
-                <p class="text-xs text-emerald-100/80 leading-relaxed">
-                  胡桃木牌架、墨绿呢绒桌面与 3D 立体树脂骨牌。创建房间后把邀请链接发到微信群，朋友点开就能在不同手机上同桌推理！
-                </p>
+                <p class="text-xs text-emerald-100/80 leading-relaxed">${t('胡桃木牌架、墨绿呢绒桌面与 3D 立体树脂骨牌。创建房间后把邀请链接发到群里，朋友点开就能在不同手机上同桌推理！','Walnut tile racks, emerald felt & 3D resin tiles. Deduce your opponents’ hidden sorted code — play solo vs smart AI or invite friends via link!')}</p>
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                  <button onclick="RoomCtrl.createRoom({ maxPlayers: 4, includeJokers: true, quickStart: false })" class="h-10 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-neutral-950 text-xs font-bold shadow-md hover:brightness-105 transition cursor-pointer">
-                    🎉 创建好友联机房
-                  </button>
-                  <button onclick="RoomCtrl.createRoom({ maxPlayers: 3, includeJokers: true, quickStart: true })" class="h-10 rounded-xl bg-black/30 border border-amber-300/35 text-amber-100 text-xs font-semibold hover:bg-black/45 transition cursor-pointer">
-                    ⚡ 单人练手 (含AI)
-                  </button>
+                  <button onclick="RoomCtrl.createRoom({ maxPlayers: 4, includeJokers: true, quickStart: false })" class="h-10 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-neutral-950 text-xs font-bold shadow-md cursor-pointer">${t('🎉 创建好友联机房','🎉 Create Room')}</button>
+                  <button onclick="RoomCtrl.createRoom({ maxPlayers: 3, includeJokers: true, quickStart: true })" class="h-10 rounded-xl bg-black/30 border border-amber-300/35 text-amber-100 text-xs font-semibold cursor-pointer">${t('⚡ 单人练手 (AI)','⚡ Solo vs AI')}</button>
                 </div>
               </div>
             </div>
-
-            <!-- Join by Code -->
             <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold">输入 6 位房号加入好友牌桌</span>
-                <button onclick="UI.openProfileModal()" class="text-xs text-[var(--primary)] cursor-pointer">${State.me.avatar} ${State.me.name} 改名</button>
-              </div>
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold">${t('输入 6 位房号加入好友牌桌','Join with 6-Digit Code')}</span><button onclick="UI.openProfileModal()" class="text-xs text-[var(--primary)] cursor-pointer">${State.me.avatar} ${State.me.name} ✎</button></div>
               <div class="flex gap-2">
-                <input id="join-code-input" value="${State.inviteCode}" inputmode="numeric" maxlength="6" placeholder="输入 6 位数字房号" class="flex-1 min-w-0 h-9 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-                <button onclick="RoomCtrl.joinRoom(document.getElementById('join-code-input').value)" ${State.joining ? 'disabled' : ''} class="px-4 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer shrink-0 disabled:opacity-60">
-                  ${State.joining ? '连接中...' : '入座'}
-                </button>
+                <input id="join-code-input" value="${State.inviteCode}" inputmode="numeric" maxlength="6" placeholder="${t('输入 6 位数字房号','Enter 6-digit code')}" class="flex-1 min-w-0 h-9 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]" />
+                <button onclick="RoomCtrl.joinRoom(document.getElementById('join-code-input').value)" ${State.joining ? 'disabled' : ''} class="px-4 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">${State.joining ? '...' : t('入座','Join')}</button>
               </div>
             </div>
           </div>
         `;
       },
-
-      // --- ROOM LOBBY VIEW ---
       renderRoom() {
-        const r = State.room;
-        const isHost = P2PNet.isHost();
-        const netSt = P2PNet.getStatus();
-        const netText = netSt === 'online'
-          ? (isHost ? '🟢 联机通道已就绪，把链接发给好友即可入座' : '🟢 已连接到房主牌桌，等待房主发牌')
-          : netSt === 'connecting'
-            ? '🟡 正在建立跨设备联机通道...'
-            : '🔴 联机通道未就绪（仍可添加 AI 本地开玩）';
-
+        const r = State.room, isHost = P2PNet.isHost(), st = P2PNet.getStatus();
+        const netText = st === 'online' ? (isHost ? t('🟢 联机通道已就绪，把链接发给好友即可入座','🟢 Room live! Share invite link with friends') : t('🟢 已连接到房主牌桌，等待房主发牌','🟢 Connected! Waiting for host')) : t('🟡 正在建立跨设备联机通道...','🟡 Connecting...');
         const seatsHtml = [];
         for (let i = 0; i < r.maxPlayers; i++) {
           const p = r.players[i];
-          if (p) {
-            seatsHtml.push(`
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-9 h-9 rounded-full bg-[var(--content)] flex items-center justify-center text-base shrink-0">${p.avatar}</div>
-                  <div class="min-w-0">
-                    <div class="text-xs font-semibold flex items-center gap-1.5">
-                      <span class="truncate">${p.name}</span>
-                      ${p.id === r.hostId ? '<span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px]">桌主</span>' : ''}
-                      ${p.id === State.me.id ? '<span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--primary)] text-[10px]">我</span>' : ''}
-                      ${p.isBot ? '<span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] text-[10px]">逻辑AI</span>' : ''}
-                    </div>
-                    <div class="text-xs text-[var(--success)]">已入座准备</div>
-                  </div>
-                </div>
-                ${isHost && p.id !== r.hostId ? `<button onclick="RoomCtrl.removePlayer('${p.id}')" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1 cursor-pointer">移除</button>` : ''}
-              </div>
-            `);
-          } else {
-            seatsHtml.push(isHost ? `
-              <button onclick="RoomCtrl.addBot()" class="rounded-2xl border border-dashed border-[var(--border)] h-[60px] flex items-center justify-center text-xs text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition cursor-pointer">
-                空位 · 等待好友加入（点此可补位 1 名 AI）
-              </button>
-            ` : `
-              <div class="rounded-2xl border border-dashed border-[var(--border)] h-[60px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">
-                空位 · 等待其他好友加入
-              </div>
-            `);
-          }
+          seatsHtml.push(p ? `
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0"><div class="w-9 h-9 rounded-full bg-[var(--content)] flex items-center justify-center text-base shrink-0">${p.avatar}</div>
+              <div class="min-w-0"><div class="text-xs font-semibold flex items-center gap-1.5"><span class="truncate">${p.name}</span>
+              ${p.id === r.hostId ? `<span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px]">${t('桌主','Host')}</span>` : ''}
+              ${p.isBot ? '<span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] text-[10px]">AI</span>' : ''}</div><div class="text-xs text-[var(--success)]">${t('已入座','Ready')}</div></div></div>
+              ${isHost && p.id !== r.hostId ? `<button onclick="RoomCtrl.removePlayer('${p.id}')" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1 cursor-pointer">${t('移除','Kick')}</button>` : ''}
+            </div>` : (isHost ? `
+            <button onclick="RoomCtrl.addBot()" class="rounded-2xl border border-dashed border-[var(--border)] h-[60px] flex items-center justify-center text-xs text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer">${t('+ 空位（点此补 1 名 AI）','+ Open Seat (Add AI)')}</button>` : `
+            <div class="rounded-2xl border border-dashed border-[var(--border)] h-[60px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">${t('等待其他好友加入...','Waiting for players...')}</div>`));
         }
-
         return `
           <div class="p-4 flex-1 flex flex-col gap-4">
             <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--content)] text-[var(--foreground)]">${netText}</div>
-
+              <div class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--content)]">${netText}</div>
               <div class="flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs text-[var(--muted-foreground)]">房间号</div>
-                  <div class="font-mono text-2xl font-bold tracking-widest mt-0.5">${r.code}</div>
-                </div>
-                <div class="flex gap-1.5">
-                  <button onclick="UI.copyInviteLink('${r.code}')" class="px-3 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer shadow-sm">复制邀请链接</button>
-                  <button onclick="UI.copyCode('${r.code}')" class="px-2.5 h-9 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium cursor-pointer">房号</button>
-                </div>
+                <div><div class="text-xs text-[var(--muted-foreground)]">${t('房间号','Room Code')}</div><div class="font-mono text-2xl font-bold tracking-widest mt-0.5">${r.code}</div></div>
+                <div class="flex gap-1.5"><button onclick="UI.copyInviteLink('${r.code}')" class="px-3 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">${t('复制邀请链接','Copy Invite')}</button></div>
               </div>
-
               <div class="pt-3 border-t border-[var(--border)] space-y-2.5 text-xs">
-                <div class="flex items-center justify-between">
-                  <span class="text-[var(--muted-foreground)]">牌桌人数</span>
-                  <div class="flex gap-1.5">
-                    ${[2, 3, 4].map(n => `
-                      <button onclick="RoomCtrl.setMaxPlayers(${n})" ${!isHost ? 'disabled' : ''} class="px-3 py-1 rounded-lg font-medium ${isHost ? 'cursor-pointer' : 'opacity-70'} ${r.maxPlayers === n ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">${n}人</button>
-                    `).join('')}
-                  </div>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span class="text-[var(--muted-foreground)]">加入万能牌「-」(黑/白各1枚)</span>
-                  <button onclick="RoomCtrl.toggleJokers()" ${!isHost ? 'disabled' : ''} class="px-3 py-1 rounded-lg font-semibold ${isHost ? 'cursor-pointer' : 'opacity-70'} ${r.includeJokers ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">
-                    ${r.includeJokers ? '已开启' : '已关闭'}
-                  </button>
-                </div>
+                <div class="flex items-center justify-between"><span class="text-[var(--muted-foreground)]">${t('牌桌人数','Max Players')}</span>
+                <div class="flex gap-1.5">${[2,3,4].map(n => `<button onclick="RoomCtrl.setMaxPlayers(${n})" ${!isHost?'disabled':''} class="px-3 py-1 rounded-lg font-medium ${r.maxPlayers===n?'bg-[var(--primary)] text-[var(--primary-foreground)]':'bg-[var(--content)] text-[var(--muted-foreground)]'} cursor-pointer">${n}P</button>`).join('')}</div></div>
+                <div class="flex items-center justify-between"><span class="text-[var(--muted-foreground)]">${t('加入万能牌「-」','Include Joker (-) Tiles')}</span>
+                <button onclick="RoomCtrl.toggleJokers()" ${!isHost?'disabled':''} class="px-3 py-1 rounded-lg font-semibold ${r.includeJokers?'bg-[var(--primary)] text-[var(--primary-foreground)]':'bg-[var(--content)] text-[var(--muted-foreground)]'} cursor-pointer">${r.includeJokers ? t('已开启','ON') : t('已关闭','OFF')}</button></div>
               </div>
             </div>
-
-            <div class="space-y-2">
-              <div class="text-xs font-semibold text-[var(--muted-foreground)] px-0.5">牌桌座位 (${r.players.length}/${r.maxPlayers})</div>
-              ${seatsHtml.join('')}
-            </div>
-
+            <div class="space-y-2">${seatsHtml.join('')}</div>
             <div class="mt-auto pt-2 flex gap-2">
-              <button onclick="RoomCtrl.leaveRoom()" class="px-4 h-11 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium cursor-pointer">离开</button>
-              ${isHost ? `
-                <button onclick="RoomCtrl.startGame()" class="flex-1 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer hover:opacity-90">
-                  开始发牌 (${r.players.length}人)
-                </button>
-              ` : `
-                <div class="flex-1 h-11 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex items-center justify-center font-medium">
-                  等待桌主点击开始发牌...
-                </div>
-              `}
+              <button onclick="RoomCtrl.leaveRoom()" class="px-4 h-11 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs cursor-pointer">${t('离开','Leave')}</button>
+              ${isHost ? `<button onclick="RoomCtrl.startGame()" class="flex-1 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">${t(`开始发牌 (${r.players.length}人)`,`Deal Tiles (${r.players.length}P)`)}</button>` : `<div class="flex-1 h-11 rounded-xl bg-[var(--content)] flex items-center justify-center text-xs text-[var(--muted-foreground)]">${t('等待桌主开始发牌...','Waiting for host...')}</div>`}
             </div>
           </div>
         `;
       },
-
-      // --- PHYSICAL TABLETOP GAME VIEW ---
       renderGameTable() {
-        const r = State.room;
-        const gs = r.gameState;
-        const isHost = P2PNet.isHost();
-        const cur = r.players[gs.turnIndex];
+        const r = State.room, gs = r.gameState, isHost = P2PNet.isHost(), cur = r.players[gs.turnIndex];
         const isMyTurn = gs.phase !== 'gameover' && cur?.id === State.me.id;
         const canGuessNow = isMyTurn && (gs.phase === 'guess' || gs.phase === 'after_correct');
-        const opponents = r.players.filter(p => p.id !== State.me.id);
-        const myHand = gs.hands[State.me.id] || [];
-        const mePlayer = r.players.find(p => p.id === State.me.id);
+        const opponents = r.players.filter(p => p.id !== State.me.id), myHand = gs.hands[State.me.id] || [], mePlayer = r.players.find(p => p.id === State.me.id);
 
         let stepPrompt = '';
-        if (gs.phase === 'gameover') stepPrompt = `🏆 对局结束！${gs.winner?.name} 成功破译全场`;
-        else if (!isMyTurn) stepPrompt = `⏳ 等待 ${cur?.name} 审视牌面...`;
-        else if (gs.phase === 'draw') stepPrompt = '👇 第一步：点击桌面中央【黑牌堆】或【白牌堆】摸起 1 枚牌';
-        else if (gs.phase === 'place_joker') stepPrompt = '✨ 摸到万能牌「-」！点击下方牌架中的「插这」自由放置';
-        else if (gs.phase === 'guess') stepPrompt = '🎯 第二步：点击任意对手牌架上的【立牌】进行破译猜测';
-        else if (gs.phase === 'after_correct') stepPrompt = `🔥 连破 x${gs.streak}！可继续点击对手立牌，或点击「见好就收」结束回合`;
-        else if (gs.phase === 'must_reveal_own') stepPrompt = '🔓 牌堆已空且猜错，请点击自己牌架上的一枚立牌将其倒牌公开';
+        if (gs.phase === 'gameover') stepPrompt = t(`🏆 对局结束！${gs.winner?.name} 成为最终赢家`, `🏆 Game Over! ${gs.winner?.name} wins!`);
+        else if (!isMyTurn) stepPrompt = t(`⏳ 等待 ${cur?.name} 审视牌面...`, `⏳ Waiting for ${cur?.name}...`);
+        else if (gs.phase === 'draw') stepPrompt = t('👇 第一步：点击中央【黑牌堆】或【白牌堆】摸起 1 枚牌', '👇 Step 1: Tap the Black or White stack to draw 1 tile');
+        else if (gs.phase === 'place_joker') stepPrompt = t('✨ 摸到万能牌「-」！点击下方牌架中的「插这」自由放置', '✨ Drew Joker (-)! Tap any "+ Here" slot in your rack');
+        else if (gs.phase === 'guess') stepPrompt = t('🎯 第二步：点击任意对手牌架上的【立牌】进行破译猜测', '🎯 Step 2: Tap an opponent’s standing tile to guess its value');
+        else if (gs.phase === 'after_correct') stepPrompt = t(`🔥 连破 x${gs.streak}！可继续点击对手立牌，或点击「见好就收」`, `🔥 Streak x${gs.streak}! Keep guessing or tap "End Turn" safely`);
+        else if (gs.phase === 'must_reveal_own') stepPrompt = t('🔓 牌堆已空且猜错，请点击自己的一枚立牌倒牌公开', '🔓 Deck empty — tap one of your own hidden tiles to reveal');
 
         const oppHtml = opponents.map(op => {
-          const isTurn = gs.phase !== 'gameover' && cur?.id === op.id;
-          const hand = gs.hands[op.id] || [];
+          const isTurn = gs.phase !== 'gameover' && cur?.id === op.id, hand = gs.hands[op.id] || [];
           return `
             <div class="rounded-2xl bg-black/22 border ${op.eliminated ? 'border-white/10 opacity-50' : isTurn ? 'border-amber-300/75 turn-glow' : 'border-amber-200/15'} overflow-hidden">
               <div class="px-3 pt-2.5 pb-1.5 flex items-center justify-between text-xs">
-                <div class="flex items-center gap-1.5 font-semibold text-[#f5ecd7]">
-                  <span>${op.avatar}</span>
-                  <span>${op.name}</span>
-                  ${op.eliminated ? '<span class="px-1.5 py-0.5 rounded bg-red-800/90 text-red-100 text-[10px]">已淘汰</span>' : ''}
-                  ${isTurn ? '<span class="px-1.5 py-0.5 rounded bg-amber-400 text-neutral-950 font-bold text-[10px]">回合中</span>' : ''}
-                </div>
-                <span class="text-amber-100/65 font-mono">余 ${hand.filter(t => !t.revealed).length}/${hand.length} 暗牌</span>
+                <div class="flex items-center gap-1.5 font-semibold text-[#f5ecd7]"><span>${op.avatar}</span><span>${op.name}</span>
+                ${op.eliminated ? `<span class="px-1.5 py-0.5 rounded bg-red-800/90 text-red-100 text-[10px]">${t('已淘汰','Out')}</span>` : ''}
+                ${isTurn ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-neutral-950 font-bold text-[10px]">${t('回合中','Turn')}</span>` : ''}</div>
+                <span class="text-amber-100/65 font-mono">${hand.filter(x => !x.revealed).length}/${hand.length} ${t('暗牌','left')}</span>
               </div>
-
               <div class="px-3 pt-1 pb-2">
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1.5 pb-1">
                   ${hand.map((tile, idx) => {
-                    const hidden = !tile.revealed && gs.phase !== 'gameover';
-                    const clickable = canGuessNow && !tile.revealed && !op.eliminated;
-                    const shake = State.lastWrongTileKey === `${op.id}_${idx}`;
-                    return this.renderTileVisual(tile, {
-                      hidden,
-                      isNew: isTurn && gs.drawnTileId === tile.id,
-                      clickable,
-                      onClick: clickable ? `UI.openGuessModal('${op.id}', ${idx})` : '',
-                      size: 'sm',
-                      shake
-                    });
+                    const hidden = !tile.revealed && gs.phase !== 'gameover', clickable = canGuessNow && !tile.revealed && !op.eliminated;
+                    return this.renderTileVisual(tile, { hidden, isNew: isTurn && gs.drawnTileId === tile.id, clickable, onClick: clickable ? `UI.openGuessModal('${op.id}', ${idx})` : '', size: 'sm', shake: State.lastWrongTileKey === `${op.id}_${idx}` });
                   }).join('')}
                 </div>
                 <div class="wood-rack h-2.5 rounded-full -mt-1"></div>
@@ -1432,258 +647,123 @@
         if (isMyTurn && gs.phase === 'place_joker' && gs.pendingJokerTile) {
           const slots = [];
           for (let i = 0; i <= myHand.length; i++) {
-            slots.push(`
-              <button onclick="GameCtrl.placePendingJoker(${i})" class="h-[66px] px-2 rounded-lg border-2 border-dashed border-amber-300 bg-amber-400/20 text-amber-200 text-xs font-bold cursor-pointer hover:bg-amber-400/30 shrink-0 flex flex-col items-center justify-center">
-                <span>+</span>
-                <span class="text-[10px]">插这</span>
-              </button>
-            `);
+            slots.push(`<button onclick="GameCtrl.placePendingJoker(${i})" class="h-[66px] px-2 rounded-lg border-2 border-dashed border-amber-300 bg-amber-400/20 text-amber-200 text-xs font-bold cursor-pointer shrink-0 flex flex-col items-center justify-center"><span>+</span><span class="text-[10px]">${t('插这','Here')}</span></button>`);
             if (i < myHand.length) slots.push(this.renderTileVisual(myHand[i], { hidden: false, size: 'md' }));
           }
           myHandHtml = slots.join('');
         } else {
           myHandHtml = myHand.map((tile, idx) => {
             const mustReveal = isMyTurn && gs.phase === 'must_reveal_own' && !tile.revealed;
-            return this.renderTileVisual(tile, {
-              hidden: false,
-              isNew: isMyTurn && gs.drawnTileId === tile.id,
-              clickable: mustReveal,
-              onClick: mustReveal ? `GameCtrl.revealOwnTilePenalty(${idx})` : '',
-              size: 'md'
-            });
+            return this.renderTileVisual(tile, { hidden: false, isNew: isMyTurn && gs.drawnTileId === tile.id, clickable: mustReveal, onClick: mustReveal ? `GameCtrl.revealOwnTilePenalty(${idx})` : '', size: 'md' });
           }).join('');
         }
 
-        const latestLog = gs.logs[0]?.text || '';
-        const canDrawBlack = isMyTurn && gs.phase === 'draw' && gs.pools.black.length > 0;
-        const canDrawWhite = isMyTurn && gs.phase === 'draw' && gs.pools.white.length > 0;
+        const canDrawB = isMyTurn && gs.phase === 'draw' && gs.pools.black.length > 0;
+        const canDrawW = isMyTurn && gs.phase === 'draw' && gs.pools.white.length > 0;
 
         return `
           <div class="wood-frame p-1.5 flex-1 flex flex-col min-h-[calc(100vh-48px)]">
             <div class="felt-surface rounded-xl flex-1 flex flex-col text-[#f5ecd7] overflow-hidden">
-
               <div class="p-3 space-y-2.5">${oppHtml}</div>
-
               <div class="px-3 py-2 flex-1 flex flex-col items-center justify-center gap-3.5">
                 <div class="w-full brass-pill rounded-xl px-3 py-2 text-xs text-center font-medium">${stepPrompt}</div>
-
                 <div class="flex items-center justify-center gap-7 py-2">
-                  <button onclick="GameCtrl.drawFromPool('black')" ${!canDrawBlack ? 'disabled' : ''} class="group flex flex-col items-center gap-2.5 ${canDrawBlack ? 'cursor-pointer' : 'opacity-65'}">
-                    <div class="w-12 h-[66px] rounded-[7px] dv-tile dv-tile-black ${gs.pools.black.length > 0 ? 'pile-stack-black' : 'opacity-35'} flex items-center justify-center transition ${canDrawBlack ? 'group-hover:-translate-y-1.5 ring-2 ring-amber-300/80' : ''}">
-                      ${this.tileBackEmblem(true)}
-                    </div>
-                    <div class="px-2.5 py-0.5 rounded-full bg-black/40 border border-amber-200/25 text-[11px] font-medium">
-                      黑牌堆 · <span class="font-mono text-amber-300">${gs.pools.black.length}</span>
-                    </div>
+                  <button onclick="GameCtrl.drawFromPool('black')" ${!canDrawB ? 'disabled' : ''} class="group flex flex-col items-center gap-2.5 ${canDrawB ? 'cursor-pointer' : 'opacity-65'}">
+                    <div class="w-12 h-[66px] rounded-[7px] dv-tile dv-tile-black ${gs.pools.black.length > 0 ? 'pile-stack-black' : 'opacity-35'} flex items-center justify-center transition ${canDrawB ? 'group-hover:-translate-y-1.5 ring-2 ring-amber-300/80' : ''}">${this.tileBackEmblem(true)}</div>
+                    <div class="px-2.5 py-0.5 rounded-full bg-black/40 border border-amber-200/25 text-[11px] font-medium">${t('黑牌堆','Black')} · <span class="font-mono text-amber-300">${gs.pools.black.length}</span></div>
                   </button>
-
-                  <div class="flex flex-col items-center gap-1 opacity-55">
-                    <div class="w-px h-6 bg-amber-300/40"></div>
-                    <span class="text-[11px] font-serif tracking-widest text-amber-200">VS</span>
-                    <div class="w-px h-6 bg-amber-300/40"></div>
-                  </div>
-
-                  <button onclick="GameCtrl.drawFromPool('white')" ${!canDrawWhite ? 'disabled' : ''} class="group flex flex-col items-center gap-2.5 ${canDrawWhite ? 'cursor-pointer' : 'opacity-65'}">
-                    <div class="w-12 h-[66px] rounded-[7px] dv-tile dv-tile-white ${gs.pools.white.length > 0 ? 'pile-stack-white' : 'opacity-35'} flex items-center justify-center transition ${canDrawWhite ? 'group-hover:-translate-y-1.5 ring-2 ring-amber-300/80' : ''}">
-                      ${this.tileBackEmblem(false)}
-                    </div>
-                    <div class="px-2.5 py-0.5 rounded-full bg-black/40 border border-amber-200/25 text-[11px] font-medium">
-                      白牌堆 · <span class="font-mono text-amber-300">${gs.pools.white.length}</span>
-                    </div>
+                  <div class="flex flex-col items-center gap-1 opacity-55"><div class="w-px h-6 bg-amber-300/40"></div><span class="text-[11px] font-serif tracking-widest text-amber-200">VS</span><div class="w-px h-6 bg-amber-300/40"></div></div>
+                  <button onclick="GameCtrl.drawFromPool('white')" ${!canDrawW ? 'disabled' : ''} class="group flex flex-col items-center gap-2.5 ${canDrawW ? 'cursor-pointer' : 'opacity-65'}">
+                    <div class="w-12 h-[66px] rounded-[7px] dv-tile dv-tile-white ${gs.pools.white.length > 0 ? 'pile-stack-white' : 'opacity-35'} flex items-center justify-center transition ${canDrawW ? 'group-hover:-translate-y-1.5 ring-2 ring-amber-300/80' : ''}">${this.tileBackEmblem(false)}</div>
+                    <div class="px-2.5 py-0.5 rounded-full bg-black/40 border border-amber-200/25 text-[11px] font-medium">${t('白牌堆','White')} · <span class="font-mono text-amber-300">${gs.pools.white.length}</span></div>
                   </button>
                 </div>
-
-                <button onclick="UI.openLogModal()" class="w-full rounded-xl bg-black/30 border border-amber-200/15 px-3 py-1.5 flex items-center justify-between gap-2 text-xs text-amber-100/85 hover:bg-black/40 cursor-pointer">
-                  <span class="truncate">${latestLog}</span>
-                  <span class="text-amber-300/75 shrink-0">战报(${gs.logs.length}) ▸</span>
+                <button onclick="UI.openLogModal()" class="w-full rounded-xl bg-black/30 border border-amber-200/15 px-3 py-1.5 flex items-center justify-between gap-2 text-xs text-amber-100/85 cursor-pointer">
+                  <span class="truncate">${gs.logs[0] ? I18n.logText(gs.logs[0]) : ''}</span>
+                  <span class="text-amber-300/75 shrink-0">${t(`战报(${gs.logs.length})`,`Log(${gs.logs.length})`)} ▸</span>
                 </button>
               </div>
-
               <div class="bg-black/35 border-t border-amber-200/20 px-3.5 pt-3 pb-3.5 space-y-2.5">
                 <div class="flex items-center justify-between text-xs">
-                  <div class="flex items-center gap-1.5 font-semibold">
-                    <span>${State.me.avatar}</span>
-                    <span>${State.me.name}</span>
-                    ${mePlayer?.eliminated ? '<span class="px-1.5 py-0.5 rounded bg-red-700 text-[10px]">已淘汰</span>' : ''}
-                  </div>
-                  <span class="text-amber-100/60">左小右大 · 同数黑在左</span>
+                  <div class="flex items-center gap-1.5 font-semibold"><span>${State.me.avatar}</span><span>${State.me.name}</span>${mePlayer?.eliminated ? `<span class="px-1.5 py-0.5 rounded bg-red-700 text-[10px]">${t('已淘汰','Out')}</span>` : ''}</div>
+                  <span class="text-amber-100/60">${t('左小右大 · 同数黑在左','Ascending · Black < White')}</span>
                 </div>
-
-                <div>
-                  <div class="flex items-start gap-2 overflow-x-auto no-scrollbar pt-2 pb-1.5">${myHandHtml}</div>
-                  <div class="wood-rack h-3.5 rounded-full -mt-1.5"></div>
-                </div>
-
-                ${isMyTurn && gs.phase === 'after_correct' ? `
-                  <button onclick="GameCtrl.endTurn()" class="w-full h-10 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-neutral-950 text-xs font-bold cursor-pointer shadow-md hover:brightness-105">
-                    ✋ 见好就收 · 结束本回合
-                  </button>
-                ` : ''}
-
-                ${gs.phase === 'gameover' ? (isHost ? `
-                  <div class="flex gap-2">
-                    <button onclick="RoomCtrl.returnToRoom()" class="px-4 h-10 rounded-xl bg-black/40 border border-amber-200/25 text-amber-100 text-xs font-semibold cursor-pointer">返回房间</button>
-                    <button onclick="RoomCtrl.startGame()" class="flex-1 h-10 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-neutral-950 text-xs font-bold cursor-pointer shadow-md">再来一局</button>
-                  </div>
-                ` : `
-                  <div class="text-center text-xs text-amber-200/80 py-1">等待桌主开启下一局...</div>
-                `) : ''}
+                <div><div class="flex items-start gap-2 overflow-x-auto no-scrollbar pt-2 pb-1.5">${myHandHtml}</div><div class="wood-rack h-3.5 rounded-full -mt-1.5"></div></div>
+                ${isMyTurn && gs.phase === 'after_correct' ? `<button onclick="GameCtrl.endTurn()" class="w-full h-10 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-neutral-950 text-xs font-bold cursor-pointer shadow-md">${t('✋ 见好就收 · 结束本回合','✋ Stop Safely · End Turn')}</button>` : ''}
+                ${gs.phase === 'gameover' ? (isHost ? `<div class="flex gap-2"><button onclick="RoomCtrl.returnToRoom()" class="px-4 h-10 rounded-xl bg-black/40 border border-amber-200/25 text-amber-100 text-xs font-semibold cursor-pointer">${t('返回房间','Lobby')}</button><button onclick="RoomCtrl.startGame()" class="flex-1 h-10 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-neutral-950 text-xs font-bold cursor-pointer">${t('再来一局','Play Again')}</button></div>` : `<div class="text-center text-xs text-amber-200/80 py-1">${t('等待桌主开启下一局...','Waiting for host...')}</div>`) : ''}
               </div>
-
             </div>
           </div>
         `;
       },
-
-      // --- MODALS ---
-      openModal(innerHtml) {
-        const root = document.getElementById('modal-root');
-        root.innerHTML = `
-          <div class="w-full max-w-[460px] rounded-t-2xl sm:rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 shadow-2xl tile-drop" onclick="event.stopPropagation()">
-            ${innerHtml}
-          </div>
-        `;
-        root.classList.remove('hidden');
-        root.onclick = () => this.closeModal();
-      },
-
-      closeModal() {
-        const root = document.getElementById('modal-root');
-        root.classList.add('hidden');
-        root.innerHTML = '';
-      },
-
+      openModal(html) { const root = document.getElementById('modal-root'); root.innerHTML = `<div class="w-full max-w-[460px] rounded-t-2xl sm:rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 shadow-2xl tile-drop" onclick="event.stopPropagation()">${html}</div>`; root.classList.remove('hidden'); root.onclick = () => this.closeModal(); },
+      closeModal() { const r = document.getElementById('modal-root'); r.classList.add('hidden'); r.innerHTML = ''; },
       openGuessModal(targetId, tileIndex) {
-        const r = State.room;
-        const gs = r.gameState;
-        const target = r.players.find(p => p.id === targetId);
-        const tile = gs.hands[targetId][tileIndex];
+        const r = State.room, gs = r.gameState, target = r.players.find(p => p.id === targetId), tile = gs.hands[targetId][tileIndex];
         if (!tile || tile.revealed) return;
-
-        const knownSameColor = new Set();
-        (gs.hands[State.me.id] || []).forEach(t => { if (t.color === tile.color) knownSameColor.add(String(t.value)); });
-        Object.values(gs.hands).forEach(h => h.forEach(t => { if (t.revealed && t.color === tile.color) knownSameColor.add(String(t.value)); }));
-
-        const keys = ['0','1','2','3','4','5','6','7','8','9','10','11'];
-        if (gs.includeJokers) keys.push('-');
-
-        const colorName = tile.color === 'black' ? '黑牌' : '白牌';
-        const wrongSet = new Set(tile.wrongGuesses);
-        const isBlack = tile.color === 'black';
-
+        const known = new Set();
+        (gs.hands[State.me.id] || []).forEach(x => { if (x.color === tile.color) known.add(String(x.value)); });
+        Object.values(gs.hands).forEach(h => h.forEach(x => { if (x.revealed && x.color === tile.color) known.add(String(x.value)); }));
+        const keys = ['0','1','2','3','4','5','6','7','8','9','10','11']; if (gs.includeJokers) keys.push('-');
+        const wrongSet = new Set(tile.wrongGuesses), isBlack = tile.color === 'black';
         this.openModal(`
           <div class="space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <span class="w-7 h-10 rounded-md dv-tile ${isBlack ? 'dv-tile-black' : 'dv-tile-white'} inline-flex items-center justify-center shrink-0">${this.tileBackEmblem(isBlack)}</span>
-                <div>
-                  <div class="text-sm font-bold">破译 ${target.name} · 第 ${tileIndex + 1} 枚（${colorName}）</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">划线灰显为已知或曾猜错排除的数字</div>
-                </div>
+                <span class="w-7 h-10 rounded-md dv-tile ${isBlack?'dv-tile-black':'dv-tile-white'} inline-flex items-center justify-center shrink-0">${this.tileBackEmblem(isBlack)}</span>
+                <div><div class="text-sm font-bold">${t(`破译 ${target.name} · 第 ${tileIndex+1} 枚（${isBlack?'黑牌':'白牌'}）`, `Guess ${target.name}'s #${tileIndex+1} (${isBlack?'Black':'White'})`)}</div><div class="text-xs text-[var(--muted-foreground)]">${t('划线灰显为已知或曾猜错排除的数字','Dimmed numbers are already known or ruled out')}</div></div>
               </div>
-              <button onclick="UI.closeModal()" class="text-xs text-[var(--muted-foreground)] cursor-pointer shrink-0">取消</button>
+              <button onclick="UI.closeModal()" class="text-xs text-[var(--muted-foreground)] cursor-pointer shrink-0">${t('取消','Cancel')}</button>
             </div>
-
             <div class="grid grid-cols-4 gap-2">
-              ${keys.map(k => {
-                const ruledOut = knownSameColor.has(k) || wrongSet.has(k);
-                return `
-                  <button onclick="UI.confirmGuess('${targetId}', ${tileIndex}, '${k}')" class="h-11 rounded-xl text-base font-bold border transition cursor-pointer ${
-                    ruledOut
-                      ? 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] opacity-40 line-through'
-                      : (isBlack ? 'dv-tile-black hover:brightness-125' : 'dv-tile-white hover:brightness-95')
-                  }" style="font-family: Georgia, serif;">
-                    ${k === '-' ? '- 万能' : k}
-                  </button>
-                `;
-              }).join('')}
+              ${keys.map(k => { const out = known.has(k) || wrongSet.has(k); return `<button onclick="UI.confirmGuess('${targetId}', ${tileIndex}, '${k}')" class="h-11 rounded-xl text-base font-bold border transition cursor-pointer ${out ? 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] opacity-40 line-through' : (isBlack ? 'dv-tile-black hover:brightness-125' : 'dv-tile-white hover:brightness-95')}" style="font-family: Georgia, serif;">${k === '-' ? t('- 万能','- Joker') : k}</button>`; }).join('')}
             </div>
           </div>
         `);
       },
-
-      confirmGuess(targetId, tileIndex, valStr) {
-        this.closeModal();
-        GameCtrl.submitGuess(targetId, tileIndex, valStr);
-      },
-
+      confirmGuess(tid, idx, val) { this.closeModal(); GameCtrl.submitGuess(tid, idx, val); },
       openLogModal() {
         const logs = State.room?.gameState?.logs || [];
-        this.openModal(`
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold">牌桌推理战报</h3>
-              <button onclick="UI.closeModal()" class="text-xs text-[var(--muted-foreground)] cursor-pointer">关闭</button>
-            </div>
-            <div class="max-h-72 overflow-y-auto space-y-1.5 text-xs">
-              ${logs.map(l => `<div class="p-2 rounded-lg bg-[var(--content)]">${l.text}</div>`).join('')}
-            </div>
-          </div>
-        `);
+        this.openModal(`<div class="space-y-3"><div class="flex justify-between items-center"><h3 class="text-sm font-bold">${t('牌桌推理战报','Deduction Log')}</h3><button onclick="UI.closeModal()" class="text-xs text-[var(--muted-foreground)] cursor-pointer">${t('关闭','Close')}</button></div><div class="max-h-72 overflow-y-auto space-y-1.5 text-xs">${logs.map(l => `<div class="p-2 rounded-lg bg-[var(--content)]">${I18n.logText(l)}</div>`).join('')}</div></div>`);
       },
-
       openRulesModal() {
         this.openModal(`
           <div class="space-y-3 text-xs">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold">达芬奇密码 · 官方规则</h3>
-              <button onclick="UI.closeModal()" class="text-[var(--muted-foreground)] cursor-pointer">关闭</button>
-            </div>
+            <div class="flex justify-between items-center"><h3 class="text-sm font-bold">${t('达芬奇密码 · 官方规则','Da Vinci Code · Rules')}</h3><button onclick="UI.closeModal()" class="text-xs text-[var(--muted-foreground)] cursor-pointer">${t('关闭','Close')}</button></div>
             <ol class="list-decimal list-inside space-y-2 text-[var(--muted-foreground)] leading-relaxed">
-              <li><strong>好友联机</strong>：房主建房后点「复制邀请链接」发给好友，好友点开即可跨手机实时入座（免登录）。</li>
-              <li><strong>立牌顺序</strong>：手牌按<strong>从左到右递增</strong>立在木架上；数字相同时<strong>黑在白左</strong>；万能牌「-」可插任意位置。</li>
-              <li><strong>回合行动</strong>：先从中央牌堆摸 1 枚黑或白牌，再点击任意对手的一枚立牌猜数字。</li>
-              <li><strong>破译成功</strong>：对手该牌<strong>倒牌明示</strong>！你可以继续猜牌，或点击「见好就收」结束回合。</li>
-              <li><strong>猜错惩罚</strong>：必须将你<strong>本回合新摸的牌</strong>倒牌公开，并结束回合。</li>
+              <li>${t('<strong>牌组</strong>：黑、白各 0–11 数字牌，可选各加 1 枚万能牌「-」。','<strong>Tiles:</strong> Black & White 0–11, plus optional Joker (-) tiles.')}</li>
+              <li>${t('<strong>排序</strong>：从左到右递增；同数字<strong>黑在白左</strong>；万能牌可插任意位置。','<strong>Sorting:</strong> Left-to-right ascending; equal numbers put <strong>Black left of White</strong>; Jokers go anywhere.')}</li>
+              <li>${t('<strong>回合</strong>：先摸 1 枚黑或白牌，再点击对手立牌猜测数字。','<strong>Turn:</strong> Draw 1 Black or White tile, then guess any opponent’s hidden tile.')}</li>
+              <li>${t('<strong>猜对</strong>：对手该牌倒牌明示！你可继续连猜或「见好就收」。','<strong>Correct:</strong> Opponent reveals that tile! Keep guessing or stop safely.')}</li>
+              <li>${t('<strong>猜错</strong>：必须将你本回合新摸的牌倒牌公开并结束回合。','<strong>Wrong:</strong> You must reveal the tile you just drew and end your turn.')}</li>
             </ol>
-            <button onclick="UI.closeModal()" class="w-full h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">回到牌桌</button>
+            <button onclick="UI.closeModal()" class="w-full h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">${t('回到牌桌','Got it')}</button>
           </div>
         `);
       },
-
       openProfileModal() {
         this.openModal(`
           <div class="space-y-3">
-            <h3 class="text-sm font-bold">修改侦探昵称与头像</h3>
-            <input id="profile-name-input" value="${State.me.name}" maxlength="10" class="w-full h-9 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]" />
-            <div class="flex justify-between gap-2">
-              ${AVATARS.map(av => `
-                <button onclick="State.me.avatar='${av}'; UI.openProfileModal()" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg cursor-pointer border ${State.me.avatar === av ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-[var(--border)]'}">${av}</button>
-              `).join('')}
-            </div>
-            <button onclick="UI.saveProfile()" class="w-full h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">保存</button>
+            <h3 class="text-sm font-bold">${t('修改昵称与头像','Edit Profile')}</h3>
+            <input id="p-name" value="${State.me.name}" maxlength="10" class="w-full h-9 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]" />
+            <div class="flex justify-between gap-2">${AVATARS.map(av => `<button onclick="State.me.avatar='${av}'; UI.openProfileModal()" class="w-10 h-10 rounded-xl text-lg cursor-pointer border ${State.me.avatar===av?'border-[var(--primary)] bg-[var(--content)]':'border-[var(--border)]'}">${av}</button>`).join('')}</div>
+            <button onclick="UI.saveProfile()" class="w-full h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">${t('保存','Save')}</button>
           </div>
         `);
       },
-
       saveProfile() {
-        const val = document.getElementById('profile-name-input')?.value.trim();
-        if (val) State.me.name = val;
-        try { localStorage.setItem('dv_profile_v1', JSON.stringify(State.me)); } catch (_) {}
+        const v = document.getElementById('p-name')?.value.trim(); if (v) State.me.name = v;
+        try { localStorage.setItem('party_hub_profile_v1', JSON.stringify(State.me)); } catch (_) {}
         if (State.room) {
-          if (P2PNet.isHost()) {
-            const p = State.room.players.find(x => x.id === State.me.id);
-            if (p) { p.name = State.me.name; p.avatar = State.me.avatar; }
-            RoomCtrl.sync();
-          } else {
-            P2PNet.sendProfileUpdate(State.me);
-          }
+          if (P2PNet.isHost()) { const p = State.room.players.find(x => x.id === State.me.id); if (p) { p.name = State.me.name; p.avatar = State.me.avatar; } RoomCtrl.sync(); }
+          else P2PNet.sendProfileUpdate(State.me);
         }
-        this.closeModal();
-        this.render();
-        showToast('已更新玩家昵称与头像');
+        this.closeModal(); this.render();
       },
-
       copyInviteLink(code) {
-        const base = window.location.origin + window.location.pathname;
-        const url = `${base}?room=${code}`;
+        const url = `${location.origin}${location.pathname}?room=${code}`;
         if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
-        showToast('邀请链接已复制，直接发到微信群即可！');
-      },
-
-      copyCode(code) {
-        if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
-        showToast(`房号 #${code} 已复制！`);
+        showToast(t('邀请链接已复制，发到群里即可！','Invite link copied! Share it with friends.'));
       }
     };
 
